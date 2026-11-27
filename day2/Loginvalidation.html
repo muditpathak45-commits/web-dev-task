@@ -12,14 +12,33 @@
     <link rel="stylesheet" href="LoginValidation.css" />
         <link rel="stylesheet" href="Tasknavigation.css">
 
-    <link rel="stylesheet" href="../index.css" />
 </head>
 <body>
-    <main class="login-section">
-        <form id="login-form" class="login-card" novalidate>
+    <main class="login-validation-layout">
+        <section class="advertisement-section" aria-label="Jeebly shipping services">
+            <div class="advertisement-content">
+                <h1>
+                    We Are More Than<br>
+                    Just a Shipping<br>
+                    Partner
+                </h1>
+                <p>
+                    Delivering happiness, connecting businesses
+                    and moving your world forward.
+                </p>
+                <div class="advertisement-image">
+                    <img
+                        src="https://jeebly.com/wp-content/uploads/2022/05/New-image-768x297.jpeg"
+                        alt="Jeebly Delivery Advertisement"
+                    >
+                </div>
+            </div>
+        </section>
+        <section class="login-section">
+          <form id="login-form" class="login-card" novalidate>
             <h2 class="text-center mb-4 fw-bold">Login</h2>
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">Email <span class="required">*</span> </label>
                 <input
                     type="email"
                     id="email"
@@ -32,7 +51,7 @@
             </div>
             <!-- Password -->
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">Password <span class="required">*</span> </label>
                 <div class="password-row">
                     <input
                         type="password"
@@ -42,31 +61,36 @@
                         aria-describedby="password-error"
                         required
                     >
+                    <button
+                        type="button"
+                        id="password-toggle"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        aria-controls="password"
+                        aria-pressed="false"
+                        title="Show password"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path class="eye-slash" d="m3 3 18 18"></path>
+                        </svg>
+                    </button>
                 </div>
                 <small id="password-error" class="form-error" aria-live="polite"></small>
             </div>
-            <div class="remember-me">
-                <label for="remember">Remember Me</label>
-                <input
-                    type="checkbox"
-                    id="remember"
-                    name="remember"
-                    aria-describedby="remember-error"
-                >
-                <small id="remember-error" class="form-error" aria-live="polite"></small>
-            </div>
+
             <button type="submit" class="login-button">
                 Login
             </button>
             <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             <div class="bottom-links">
-                <a href="RegistrationValidation.html">New User</a>
-                <a href="#">Forgot Password?</a>
+                <a href="RegistrationValidation.html"> Sign Up Now</a>
             </div>
              <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
              <script src="loginValidation.js"></script>
-        </form>
+          </form>
+        </section>
     </main>
-    <script src="../task-navigation.js"></script>
 </body>
 </html>

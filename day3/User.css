@@ -1,14 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
 body {
     background-color: #f5f6f8;
+    font-family: "Poppins", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Montserrat", sans-serif;
 }
 
 .edit-btn,
 .delete-btn {
-    margin-right: 5px;
+    margin-right: 1px;
 }
 
 #searchUser {
-    max-width: 500px;
+    max-width: 250px;
 }
 
 .modal-content {
@@ -17,9 +29,13 @@ body {
 .mudit-pathak {
     margin-bottom: 0;
     background-color: #163758;
-    border-radius: 10px;
+    border-radius: 15px;
 }
-
+.card.shadow-sm.mb-4 {
+    background-color: transparent;
+    border: none;
+    box-shadow: none !important;
+}
 table {
     margin-bottom: 0;
 }
@@ -35,6 +51,10 @@ table {
     border-color: #163758 !important;
 }
 
+.required {
+    color: #DC1D47;
+    font-weight: bold;
+}
 /* Delete button */
 .delete-btn {
     background-color: #DC1D47 !important;

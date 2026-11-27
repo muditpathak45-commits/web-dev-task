@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,15 +7,29 @@
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg, #f1f4ff 0%, #e3e9ff 100%);
   min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Montserrat", sans-serif;
 }
 
 .registration-container {
   width: min(100%, 800px);
   margin: 40px auto;
   padding: 0 15px;
+}
+.required{
+  color: #DC1D47;
+  font-weight: extra bold;
+
 }
 
 .card {
@@ -45,7 +61,13 @@ label {
   box-shadow: 0 0 0 0.2rem rgba(91, 104, 255, 0.15);
 }
 
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .password-box {
+  position: relative;
   display: flex;
   gap: 8px;
 }
@@ -53,6 +75,51 @@ label {
 .password-box .form-control {
   flex: 1;
   min-width: 0;
+  padding-right: 3rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #4a5060;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background-color: #f2f2f2;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #5145cd;
+  outline-offset: 2px;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle .eye-slash {
+  display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+  display: block;
 }
 .search-input {
   margin-bottom: 0.5rem;

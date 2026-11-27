@@ -1,9 +1,8 @@
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
-const rememberInput = document.getElementById("remember");
+const passwordToggle = document.getElementById("password-toggle");
 const form = document.getElementById("login-form");
 const statusMessage = document.getElementById("form-status");
-const rememberError = document.getElementById("remember-error");
 
 function showError(input, message) {
     const errorElement = document.getElementById(`${input.id}-error`);
@@ -28,7 +27,7 @@ function validateEmail() {
     }
 
     if (emailInput.validity.typeMismatch) {
-        showError(emailInput, "Enter a valid email address.");
+        showError(emailInput, "Enter a valid email address *");
         return false;
     }
 
@@ -40,22 +39,22 @@ function validatePassword() {
     const password = passwordInput.value;
 
     if (password.trim() === "") {
-        showError(passwordInput, "Password is required.");
+        showError(passwordInput, "Password is required *");
         return false;
     }
 
     if (password.length < 8) {
-        showError(passwordInput, "Password must be at least 8 characters long.");
+        showError(passwordInput, "Password must be at least 8 characters long *");
         return false;
     }
 
     if (!/[1-9]/.test(password)) {
-        showError(passwordInput, "Password must contain at least one number from 1 to 9.");
+        showError(passwordInput, "Password must contain at least one number from 1 to 9 *");
         return false;
     }
 
     if (!/[!@#$%^&*(),.?":{}|<>[\]\\/_+=~`';-]/.test(password)) {
-        showError(passwordInput, "Password must contain at least one special character.");
+        showError(passwordInput, "Password must contain at least one special character *");
         return false;
     }
 
@@ -73,10 +72,14 @@ passwordInput.addEventListener("input", function () {
     statusMessage.textContent = "";
 });
 
-rememberInput.addEventListener("change", function () {
-    rememberError.textContent = "";
-    rememberInput.removeAttribute("aria-invalid");
-    statusMessage.textContent = "";
+passwordToggle.addEventListener("click", function () {
+    const showPassword = passwordInput.type === "password";
+    passwordInput.type = showPassword ? "text" : "password";
+
+    const label = showPassword ? "Hide password" : "Show password";
+    passwordToggle.setAttribute("aria-label", label);
+    passwordToggle.setAttribute("title", label);
+    passwordToggle.setAttribute("aria-pressed", String(showPassword));
 });
 
 form.addEventListener("submit", function (event) {
@@ -84,18 +87,9 @@ form.addEventListener("submit", function (event) {
 
     const isEmailValid = validateEmail();
     const isPasswordValid = validatePassword();
-    const isRememberChecked = rememberInput.checked;
 
-    if (!isRememberChecked) {
-        rememberError.textContent = "Please select Remember Me to continue.";
-        rememberInput.setAttribute("aria-invalid", "true");
-    } else {
-        rememberError.textContent = "";
-        rememberInput.removeAttribute("aria-invalid");
-    }
-
-    if (isEmailValid && isPasswordValid && isRememberChecked) {
-        window.location.href = "RegistrationValidation.html";
+    if (isEmailValid && isPasswordValid) {
+        window.location.href = "../day3/User.html";
     } else {
         statusMessage.textContent = "";
     }

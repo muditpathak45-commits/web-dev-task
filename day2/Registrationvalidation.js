@@ -9,8 +9,6 @@ const addressInput = document.getElementById("address");
 const countrySelect = document.getElementById("country");
 const stateSelect = document.getElementById("state");
 const form = document.getElementById("registration-form");
-const termsCheckbox = document.getElementById("terms");
-const rememberMeCheckbox = document.getElementById("remember-me");
 const successMessage = document.getElementById("success-message");
 
 function showError(input, message) {
@@ -218,14 +216,18 @@ countrySelect.addEventListener("change", function () {
     clearError(stateSelect);
 });
 
+function setPasswordVisibility(input, button, isVisible) {
+    input.type = isVisible ? "text" : "password";
+
+    const fieldLabel = input.id === "confirm-password" ? "confirm password" : "password";
+    const label = `${isVisible ? "Hide" : "Show"} ${fieldLabel}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    button.setAttribute("aria-pressed", String(isVisible));
+}
+
 function togglePassword(input, button) {
-    if (input.type === "password") {
-        input.type = "text";
-        button.textContent = "Hide";
-    } else {
-        input.type = "password";
-        button.textContent = "Show";
-    }
+    setPasswordVisibility(input, button, input.type === "password");
 }
 
 const passwordToggle = document.getElementById("password-toggle");
@@ -277,12 +279,6 @@ addressInput.addEventListener("input", function () {
     }
 });
 
-termsCheckbox.addEventListener("change", function () {
-    const errorElement = document.getElementById("terms-error");
-    errorElement.textContent = "";
-    termsCheckbox.removeAttribute("aria-invalid");
-});
-
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     successMessage.textContent = "";
@@ -330,17 +326,6 @@ form.addEventListener("submit", function (event) {
         clearError(stateSelect);
     }
 
-    if (!termsCheckbox.checked) {
-        document.getElementById("terms-error").textContent =
-            "Please accept the Terms & Conditions";
-        termsCheckbox.setAttribute("aria-invalid", "true");
-
-        isFormValid = false;
-    } else {
-        document.getElementById("terms-error").textContent = "";
-        termsCheckbox.removeAttribute("aria-invalid");
-    }
-
     if (
         isNameValid &&
         isEmailValid &&
@@ -349,29 +334,17 @@ form.addEventListener("submit", function (event) {
         isConfirmPasswordValid &&
         isFormValid
     ) {
-
-        if (rememberMeCheckbox && rememberMeCheckbox.checked) {
-
-            const userData = {
-                name: nameInput.value.trim(),
-                email: emailInput.value.trim(),
-                mobile: mobileInput.value.trim(),
-                country: countrySelect.value,
-                state: stateSelect.value
-            }
-            localStorage.setItem("userData", JSON.stringify(userData));
-        }
-
-        form.reset();
-
-        stateSelect.innerHTML = '<option value="">Select State</option>';
-        stateSelect.disabled = true;
-        successMessage.textContent = "Registration successful!";
+        successMessage.textContent = "Registration successful! Redirecting to login...";
+        window.setTimeout(function () {
+            window.location.href = "Loginvalidation.html";
+        }, 1200);
     }
 });
 
 form.addEventListener("reset", function () {
     successMessage.textContent = "";
+    setPasswordVisibility(passwordInput, passwordToggle, false);
+    setPasswordVisibility(confirmPasswordInput, confirmPasswordToggle, false);
     form.querySelectorAll("small").forEach(function (errorElement) {
         errorElement.textContent = "";
     });

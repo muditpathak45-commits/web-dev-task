@@ -11,7 +11,7 @@
     { label: 'Day 2 Login', href: 'day2/Loginvalidation.html', icon: '🔑' },
     { label: 'Day 3 User Management', href: 'day3/User.html', icon: '👤' },
     { label: 'Day 4 API Integration', href: 'day4/api.html', icon: '🔗' },
-    { label: 'Day 5 Dashboard', href: 'day5/Dashboard.html', icon: '📊' }
+    { label: 'Day 5 Dashboard', href: 'day5/Dashboard.html', icon: '📊' },
   ];
 
   const currentUrl = new URL(window.location.href);
@@ -103,23 +103,7 @@
 
   const previousPage = pages[currentPageIndex - 1];
   const nextPage = pages[currentPageIndex + 1];
-  const footer = document.createElement('footer');
-  footer.className = 'task-nav-footer';
-  footer.innerHTML = `
-    <div class="task-nav-footer-inner">
-      <div class="task-nav-footer-brand">
-        <div class="task-nav-footer-title">All rights reserved © 2026 Jeebly LLC</div>
-        <div class="task-nav-footer-address">
-          Facility # 1 &amp; 3, Plot # 368-212, Al Quoz Industrial Area - 3, Dubai, United Arab Emirates.
-          Monday to Saturday 9 AM to 5:30 PM
-        </div>
-      </div>
-      <div class="task-nav-footer-actions">
-        ${previousPage ? `<a class="task-nav-footer-link prev" href="${buildUrl(previousPage.href)}">← Previous</a>` : '<span class="task-nav-footer-link is-disabled">← Previous</span>'}
-        ${nextPage ? `<a class="task-nav-footer-link next" href="${buildUrl(nextPage.href)}">Next →</a>` : '<span class="task-nav-footer-link is-disabled">Next →</span>'}
-      </div>
-    </div>
-  `;
+  
 
   layout.append(sidebar, mainContent);
 

@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
 body.task-page {
   background: #f4f7fc;
   color: #202d40;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 body.task-page .container,
@@ -19,7 +21,12 @@ body.task-page .login-card {
 }
 
 body.task-page h1,
-body.task-page h2 {
+body.task-page h2,
+body.task-page h3,
+body.task-page h4,
+body.task-page h5,
+body.task-page h6 {
+  font-family: "Montserrat", sans-serif;
   letter-spacing: -0.5px;
 }
 

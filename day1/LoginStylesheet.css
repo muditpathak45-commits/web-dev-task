@@ -1,4 +1,6 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
 * {
     margin: 0;
     padding: 0;
@@ -6,34 +8,120 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", sans-serif;
     min-height: 100vh;
     min-height: 100svh;
 }
 
-.page-title {
-    font-size: 36px;
-    color: #2d2d32;
-    margin: 25px 7%;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Montserrat", sans-serif;
 }
 
-.login-section {
+
+.main-container {
+    display: flex;
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    background-color: #e9eeff;
+}
+
+
+.advertisement-section {
+    width: 60%;
+    min-height: 100vh;
+    min-height: 100svh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px;
+
+    padding: 40px;
+
+    background: linear-gradient(
+        135deg,
+        #133758
+    );
+}
+
+.advertisement-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.advertisement-content h1 {
+    font-size: clamp(32px, 4vw, 55px);
+    color: #e1dfea;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 2px;
+}
+
+.advertisement-content p {
+    font-size: 18px;
+    color: #f5f8fa;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.advertisement-image {
+    width: 100%;
+}
+
+.advertisement-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+.login-section {
+    width: 50%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: #f3f4f7;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
 }
 
 .login-card {
-    width: min(100%, 400px);
+    width: min(100%, 450px);
+
     background-color: white;
+
     padding: clamp(28px, 4vw, 48px);
+
     border-radius: clamp(12px, 1.5vw, 20px);
+
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-container img {
+    width: 200px;
+    height: 150px;
+    object-fit: contain;
+}
+
+
+.required {
+    color: #DC1D47;
+    font-weight: bold;
 }
 
 .login-card h2 {
@@ -49,7 +137,7 @@ body {
 
 .form-group label {
     display: block;
-    font-size: clamp(15px, 1.2vw, 15px);
+    font-size: 15px;
     color: #444;
     margin-bottom: 9px;
 }
@@ -58,17 +146,34 @@ body {
 .form-group input[type="password"] {
     width: 100%;
     height: clamp(40px, 4vw, 52px);
+
     padding: 10px 15px;
+
     border: 1px solid #d8dce5;
     border-radius: 9px;
+
     outline: none;
     font-size: clamp(13px, 1.2vw, 16px);
+
+    transition: 0.2s;
 }
 
 .form-group input[type="email"]:focus,
 .form-group input[type="password"]:focus {
     border-color: #5145cd;
     box-shadow: 0 0 4px rgba(81, 69, 205, 0.25);
+}
+
+.error-message {
+    display: block;
+    color: #DC1D47;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.input-error {
+    border: 1px solid #DC1D47 !important;
+    box-shadow: 0 0 4px rgba(220, 29, 71, 0.15);
 }
 
 .password-row {
@@ -84,11 +189,15 @@ body {
 .show-button {
     height: 27px;
     padding: 0 9px;
+
     background-color: white;
+
     border: 1px solid #bfc3ca;
     border-radius: 7px;
+
     color: #555;
     font-size: 11px;
+
     cursor: pointer;
 }
 
@@ -96,31 +205,13 @@ body {
     background-color: #f2f2f2;
 }
 
-.remember-me {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 3px;
-    margin-bottom: 15px;
-}
-
-.remember-me input {
-    width: 15px;
-    height: 15px;
-    cursor: pointer;
-}
-
-.remember-me label {
-    font-size: clamp(12px, 1.1vw, 14px);
-    color: #444;
-    cursor: pointer;
-}
-
 .login-button {
     width: 100%;
     height: clamp(40px, 4vw, 52px);
+
     border: none;
     border-radius: 7px;
+
     background: linear-gradient(
         90deg,
         #3c218d,
@@ -130,6 +221,7 @@ body {
     color: white;
     font-size: clamp(13px, 1.2vw, 16px);
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.3s;
 }
@@ -146,12 +238,14 @@ body {
 .bottom-links {
     display: flex;
     justify-content: space-between;
+
     margin-top: 18px;
 }
 
 .bottom-links a {
     color: #392b78;
     text-decoration: none;
+
     font-size: clamp(12px, 1.1vw, 14px);
     font-weight: bold;
 }
@@ -160,12 +254,51 @@ body {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-    .page-title {
-        font-size: 30px;
-        margin: 20px;
+@media (max-width: 768px) {
+
+    .main-container {
+        flex-direction: column;
     }
+
+    .advertisement-section {
+        width: 100%;
+        min-height: auto;
+        padding: 30px 20px;
+    }
+
+    .advertisement-content h1 {
+        font-size: 32px;
+    }
+
+    .advertisement-content p {
+        font-size: 16px;
+    }
+
+    .advertisement-image img {
+        max-width: 450px;
+        margin: auto;
+    }
+
     .login-section {
-        padding: 16px;
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 450px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .advertisement-content h1 {
+        font-size: 30px;
+    }
+
+    .login-card {
+        padding: 25px;
     }
 }

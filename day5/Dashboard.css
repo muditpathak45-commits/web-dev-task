@@ -1,6 +1,18 @@
-﻿body {
+﻿@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
+body {
     background: #f2f2f2;
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", sans-serif;
+
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Montserrat", sans-serif;
 }
 
 .dashboard-page {
@@ -12,10 +24,12 @@
     color: #ffffff;
     padding: 20px 0;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px ;
+
 }
 
+
 .dashboard-header h1 {
-    margin: 0;
     font-size: 2.1rem;
     font-weight: 700;
 }
@@ -149,6 +163,10 @@
 
 .modal-dialog {
     margin-top: 80px;
+}
+.required {
+    color: #DC1D47;
+    font-weight: bold;
 }
 
 .project-row {

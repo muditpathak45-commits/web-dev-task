@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../index.css">
 </head>
 <body>
-    <div class="container py-5">
-        <div class="text-center mb-4">
+    <div class="container py-3">
+        <div class="text-center mb-2">
             <h1 class="fw-bold">User Management</h1>
             <p class="text-muted">
                 Manage users, search users, edit users and delete users.
@@ -23,7 +23,7 @@
         </div>
         <div class="card shadow-sm mb-4">
             <div class="card-body">
-                <label for="searchUser" class="form-label fw-semibold">
+                <label  for="searchUser" class="form-label fw-semibold">
                     Search User
                 </label>
                 <input
@@ -83,7 +83,7 @@
                                 for="editName"
                                 class="form-label"
                             >
-                                Name
+                                Name <span class="required">*</span>
                             </label>
                             <input
                                 type="text"
@@ -97,7 +97,7 @@
                                 for="editEmail"
                                 class="form-label"
                             >
-                                Email
+                                Email <span class="required">*</span>
                             </label>
                             <input
                                 type="email"
@@ -111,11 +111,12 @@
                                 for="editStatus"
                                 class="form-label"
                             >
-                                Status
+                                Status <span class="required">*</span>
                             </label>
                             <select
                                 id="editStatus"
                                 class="form-select"
+                                required
                             >
                                 <option value="Active">
                                     Active

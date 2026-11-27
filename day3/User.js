@@ -1,7 +1,7 @@
 const users = [
-  { id: 1, name: "John", email: "john@gmail.com", status: "Active" },
-  { id: 2, name: "David", email: "david@gmail.com", status: "Active" },
-  { id: 3, name: "Sarah", email: "sarah@gmail.com", status: "Inactive" },
+  { id: 1, name: "Mudit Pathak", email: "MuditPathak@gmail.com", status: "Active" },
+  { id: 2, name: "Aman Sharma", email: "aman@gmail.com", status: "Active" },
+  { id: 3, name: "Ram", email: "ram@gmail.com", status: "Inactive" },
 ];
 
 const getEl = (id) => document.getElementById(id);

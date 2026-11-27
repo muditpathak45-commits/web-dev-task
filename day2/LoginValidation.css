@@ -1,4 +1,6 @@
 
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+
 * {
     margin: 0;
     padding: 0;
@@ -6,9 +8,68 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", sans-serif;
     min-height: 100vh;
     min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Montserrat", sans-serif;
+}
+
+.login-validation-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.advertisement-section {
+    display: flex;
+    flex: 1 1 60%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #133758, #163758);
+}
+
+.advertisement-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.advertisement-content h1 {
+    margin-bottom: 2px;
+    color: #e1dfea;
+    font-size: clamp(32px, 4vw, 55px);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.advertisement-content p {
+    margin-bottom: 25px;
+    color: #f5f8fa;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.advertisement-image {
+    width: 100%;
+}
+
+.advertisement-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }
 
 .page-title {
@@ -17,8 +78,14 @@ body {
     margin: 25px 7%;
 }
 
+.required {
+    color: red;
+    font-weight: bold;
+}
 .login-section {
-    width: 100%;
+    display: flex;
+    flex: 0 0 40%;
+    width: 40%;
     min-height: 100vh;
     min-height: 100svh;
     background-color: #e9eeff;
@@ -69,7 +136,7 @@ body {
 }
 
 .form-group input[type="email"],
-.form-group input[type="password"] {
+.form-group .password-row input {
     width: 100%;
     height: clamp(40px, 4vw, 52px);
     padding: 10px 15px;
@@ -80,34 +147,69 @@ body {
 }
 
 .form-group input[type="email"]:focus,
-.form-group input[type="password"]:focus {
+.form-group .password-row input:focus {
     border-color: #5145cd;
     box-shadow: 0 0 4px rgba(81, 69, 205, 0.25);
 }
 
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
 .password-row {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 6px;
 }
 
 .password-row input {
     flex: 1;
+    padding-right: 48px;
 }
 
-.show-button {
-    height: 27px;
-    padding: 0 9px;
-    background-color: white;
-    border: 1px solid #bfc3ca;
-    border-radius: 7px;
-    color: #555;
-    font-size: 11px;
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #4a5060;
     cursor: pointer;
 }
 
-.show-button:hover {
+.password-toggle:hover {
     background-color: #f2f2f2;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #5145cd;
+    outline-offset: 2px;
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.password-toggle .eye-slash {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .eye-slash {
+    display: block;
 }
 
 .remember-me {
@@ -190,5 +292,38 @@ body {
     }
     .login-section {
         padding: 16px;
+    }
+}
+
+@media (max-width: 760px) {
+    .login-validation-layout {
+        flex-direction: column;
+    }
+
+    .advertisement-section {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: auto;
+        padding: 32px 24px;
+    }
+
+    .advertisement-content h1 {
+        font-size: clamp(28px, 8vw, 42px);
+    }
+
+    .advertisement-content p {
+        font-size: 16px;
+        margin-bottom: 16px;
+    }
+
+    .advertisement-image img {
+        max-height: 220px;
+    }
+
+    .login-section {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: auto;
+        padding: 24px 16px 36px;
     }
 }
