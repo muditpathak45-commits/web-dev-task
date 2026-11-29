@@ -10,6 +10,12 @@ const countrySelect = document.getElementById("country");
 const stateSelect = document.getElementById("state");
 const form = document.getElementById("registration-form");
 const successMessage = document.getElementById("success-message");
+const today = new Date();
+dobInput.max = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
 
 function showError(input, message) {
     const errorElement =
@@ -35,14 +41,15 @@ function clearError(input) {
 
 function validateName() {
     const name = nameInput.value.trim();
+    const namePattern = /^\p{L}+(?: \p{L}+)*$/u;
 
     if (name === "") {
         showError(nameInput, "Name cannot be empty");
         return false;
     }
 
-    if (name.length <3) {
-        showError(nameInput, "Name must contain at least 3 characters");
+    if (name.length < 3 || !namePattern.test(name)) {
+        showError(nameInput, "Name must be at least 3 letters and contain only letters and single spaces");
         return false;
     }
 
@@ -252,7 +259,9 @@ emailInput.addEventListener("input", validateEmail);
 mobileInput.addEventListener("input", validateMobile);
 
 dobInput.addEventListener("change", function () {
-    if (dobInput.value) {
+    if (dobInput.value && dobInput.value > dobInput.max) {
+        showError(dobInput, "Date of birth cannot be in the future");
+    } else if (dobInput.value) {
         clearError(dobInput);
     }
 });
@@ -294,6 +303,9 @@ form.addEventListener("submit", function (event) {
     if (!dobInput.value) {
         showError(dobInput, "Please select your date of birth");
         isFormValid = false;
+    } else if (dobInput.value > dobInput.max) {
+        showError(dobInput, "Date of birth cannot be in the future");
+        isFormValid = false;
     } else {
         clearError(dobInput);
     }
@@ -305,8 +317,8 @@ form.addEventListener("submit", function (event) {
         clearError(genderInput);
     }
 
-    if (!addressInput.value.trim()) {
-        showError(addressInput, "Address cannot be empty");
+    if (addressInput.value.trim().length < 5) {
+        showError(addressInput, "Address must contain at least 5 characters");
         isFormValid = false;
     } else {
         clearError(addressInput);

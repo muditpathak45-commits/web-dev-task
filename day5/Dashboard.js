@@ -40,6 +40,12 @@ const elements = {
     employeeStatus: document.getElementById('employeeStatus'),
 };
 
+const today = new Date();
+elements.employeeJoiningDate.max = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0')
+].join('-');
 
 function normalizeValue(value) {
     return String(value || '').trim().toLowerCase();
@@ -453,7 +459,7 @@ function populateFormForEdit(employeeId) {
     elements.employeeFormTitle.textContent = 'Edit Employee';
     elements.employeeName.value = employee.name;
     elements.employeeEmail.value = employee.email;
-    elements.employeeMobile.value = employee.mobile;
+    elements.employeeMobile.value = String(employee.mobile || '').replace(/\D/g, '').slice(-10);
     elements.employeeDepartment.value = employee.department;
     elements.employeeJoiningDate.value = employee.joiningDate;
     elements.employeeStatus.value = employee.status;
@@ -474,8 +480,7 @@ function getEmployeeFormValues() {
 }
 
 function validateEmployeeForm(values) {
-    if (!values.name) return 'Name is required.';
-    if (values.name.length < 2) return 'Name must be at least 2 characters.';
+    if (values.name.length < 3 || !/^\p{L}+(?: \p{L}+)*$/u.test(values.name)) return 'Name must be at least 3 letters and contain only letters and single spaces.';
     if (!values.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) return 'Please enter a valid email.';
 
     const emailTaken = employees.some(function (employee) {
@@ -483,9 +488,10 @@ function validateEmployeeForm(values) {
     });
     if (emailTaken) return 'This email is already used by another employee.';
 
-    if (!values.mobile || values.mobile.replace(/\D/g, '').length < 10) return 'Mobile number must contain at least 10 digits.';
+    if (!/^[0-9]{10}$/.test(values.mobile)) return 'Mobile number must contain exactly 10 digits.';
     if (!values.department) return 'Please select a department.';
-    if (!values.joiningDate) return 'Joining date is required.';
+    if (!values.joiningDate || Number.isNaN(new Date(values.joiningDate).getTime())) return 'Enter a valid joining date.';
+    if (values.joiningDate > elements.employeeJoiningDate.max) return 'Joining date cannot be in the future.';
     if (!values.status) return 'Please select a status.';
     return '';
 }
@@ -555,7 +561,7 @@ async function handleDeleteConfirmation() {
 
         state.deletingId = null;
         closeModal('deleteModal');
-        renderDashboard(); 
+        renderDashboard();
         showAlert('Employee deleted successfully.', 'success', false);
     } catch (error) {
         state.deletingId = null;

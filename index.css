@@ -125,7 +125,7 @@ svg {
 }
 
 .dashboard-layout.sidebar-collapsed {
-  --sidebar-width: 64px;
+  --sidebar-width: 86px;
 }
 
 .dashboard-sidebar {
@@ -140,11 +140,11 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 0 0 12px auto;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.08);
   color: #DC1D47;
   font-size: 22px;
@@ -181,7 +181,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 44px;
+  min-height: 56px;
   padding: 10px 12px;
   border-radius: 8px;
   color: #f7fbff;
@@ -547,7 +547,7 @@ svg {
 .task-nav-layout {
   position: relative;
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
   min-height: calc(100vh - 80px - 120px);
   transition: grid-template-columns 0.25s ease;
 }
@@ -559,7 +559,7 @@ svg {
 .task-nav-sidebar {
   grid-column: 1;
   grid-row: 1;
-  background: #0b2d49;
+  background: var(--navy);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -568,25 +568,28 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 56px;
-  border: 0;
-  background: var(--accent);
-  color: #fff;
+  width: 44px;
+  height: 44px;
+  margin: 12px auto 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent);
   font-size: 22px;
   cursor: pointer;
 }
 
 .task-nav-menu {
   display: grid;
+  gap: 0;
 }
 
 .task-nav-link {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: 50px;
+  padding: 8px 10px;
   color: #f7f9fb;
   text-decoration: none;
   font-size: 15px;
@@ -602,8 +605,18 @@ svg {
   justify-content: center;
   width: 24px;
   height: 24px;
-  font-size: 18px;
   line-height: 1;
+}
+
+.task-nav-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .task-nav-label {
@@ -619,6 +632,12 @@ svg {
 .task-nav-layout.sidebar-expanded .task-nav-label {
   max-width: none;
   opacity: 1;
+}
+
+.task-nav-layout:not(.sidebar-expanded) .task-nav-link {
+  justify-content: center;
+  padding-right: 12px;
+  padding-left: 12px;
 }
 
 .task-nav-link:hover,
@@ -718,7 +737,7 @@ svg {
 @media (max-width: 760px) {
   .dashboard-layout,
   .dashboard-layout.sidebar-collapsed {
-    --sidebar-width: 56px;
+    --sidebar-width: 64px;
   }
 
   .dashboard-sidebar:not(.is-collapsed) {
@@ -730,6 +749,11 @@ svg {
     width: 230px;
     overflow-y: auto;
     box-shadow: 6px 0 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .dashboard-toggle {
+    width: 44px;
+    height: 44px;
   }
 
   .dashboard {
@@ -752,12 +776,18 @@ svg {
 
   .task-nav-layout,
   .task-nav-layout.sidebar-expanded {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 64px minmax(0, 1fr);
   }
 
   .task-nav-link {
     padding-left: 12px;
     padding-right: 12px;
+  }
+
+  .task-nav-toggle {
+    width: 44px;
+    height: 44px;
+    margin-top: 10px;
   }
 
   .task-nav-sidebar.is-expanded {

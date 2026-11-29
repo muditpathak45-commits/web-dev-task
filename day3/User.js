@@ -101,6 +101,9 @@ function openEditModal(id) {
 }
 
 function saveEdit() {
+  const form = getEl("editForm");
+  if (!form.reportValidity()) return;
+
   const id = Number(getEl("editUserId").value);
   const user = users.find(function (u) {
     return u.id === id;

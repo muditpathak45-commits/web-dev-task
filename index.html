@@ -190,11 +190,9 @@
       </main>
     </div>
 
-    
+
 
     <script>
-      const taskSelect = document.getElementById("taskSelect");
-      const openTaskButton = document.getElementById("openTaskBtn");
       const dashboardLayout = document.getElementById("dashboardLayout");
       const dashboardSidebar = document.querySelector(".dashboard-sidebar");
       const dashboardToggle = document.querySelector(".dashboard-toggle");
@@ -223,18 +221,6 @@
         }
       });
 
-      document.querySelectorAll("a[data-task]").forEach((taskLink) => {
-        const option = document.createElement("option");
-        option.value = taskLink.href;
-        option.textContent = taskLink.textContent.trim().replace("→", "").trim();
-        taskSelect.appendChild(option);
-      });
-
-      openTaskButton.addEventListener("click", () => {
-        if (taskSelect.value) {
-          window.location.href = taskSelect.value;
-        }
-      });
     </script>
   </body>
 </html>

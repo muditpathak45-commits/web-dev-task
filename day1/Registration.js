@@ -6,13 +6,50 @@ const stateSearch = document.getElementById("stateSearch");
 
 const countrySelect = document.getElementById("country");
 const stateSelect = document.getElementById("state");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
 
 let countriesList = [];
 let statesList = [];
 
-// ----------------------------------------
-// 1. LOAD COUNTRIES FROM API
-// ----------------------------------------
+const today = new Date();
+document.getElementById("dob").max = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+function validatePasswordMatch() {
+    passwordInput.setCustomValidity(
+        passwordInput.value.length >= 8 &&
+        /[0-9]/.test(passwordInput.value) &&
+        /[!@#$%^&*(),.?":{}|<>]/.test(passwordInput.value)
+            ? ""
+            : "Use at least 8 characters, including a number and a special character."
+    );
+    confirmPasswordInput.setCustomValidity(
+        confirmPasswordInput.value && confirmPasswordInput.value !== passwordInput.value
+            ? "Passwords do not match."
+            : ""
+    );
+}
+
+passwordInput.addEventListener("input", validatePasswordMatch);
+confirmPasswordInput.addEventListener("input", validatePasswordMatch);
+
+registrationForm.addEventListener("submit", function (event) {
+    validatePasswordMatch();
+    if (!registrationForm.checkValidity()) {
+        event.preventDefault();
+        registrationForm.reportValidity();
+    }
+});
+
+registrationForm.addEventListener("reset", function () {
+    passwordInput.setCustomValidity("");
+    confirmPasswordInput.setCustomValidity("");
+});
+
 
 async function loadCountries() {
 
@@ -49,9 +86,6 @@ async function loadCountries() {
 }
 
 
-// ----------------------------------------
-// 2. DISPLAY COUNTRIES IN DROPDOWN
-// ----------------------------------------
 
 function displayCountries(countries) {
 
@@ -71,9 +105,6 @@ function displayCountries(countries) {
 }
 
 
-// ----------------------------------------
-// 3. COUNTRY SEARCH
-// ----------------------------------------
 
 countrySearch.addEventListener("input", function () {
 
@@ -90,9 +121,6 @@ countrySearch.addEventListener("input", function () {
 });
 
 
-// ----------------------------------------
-// 4. LOAD STATES FROM API
-// ----------------------------------------
 
 async function loadStates(country) {
 
@@ -153,9 +181,6 @@ async function loadStates(country) {
 }
 
 
-// ----------------------------------------
-// 5. DISPLAY STATES IN DROPDOWN
-// ----------------------------------------
 
 function displayStates(states) {
 
@@ -175,10 +200,6 @@ function displayStates(states) {
 }
 
 
-// ----------------------------------------
-// 6. STATE SEARCH
-// ----------------------------------------
-
 stateSearch.addEventListener("input", function () {
 
     const searchValue = this.value.trim().toLowerCase();
@@ -193,21 +214,12 @@ stateSearch.addEventListener("input", function () {
 
 });
 
-
-// ----------------------------------------
-// 7. COUNTRY CHANGE EVENT
-// ----------------------------------------
-
 countrySelect.addEventListener("change", function () {
 
     loadStates(this.value);
 
 });
 
-
-// ----------------------------------------
-// 8. FORM RESET
-// ----------------------------------------
 
 registrationForm.addEventListener("reset", function () {
 
@@ -233,10 +245,5 @@ registrationForm.addEventListener("reset", function () {
     }, 0);
 
 });
-
-
-// ----------------------------------------
-// 9. INITIALIZE COUNTRY API
-// ----------------------------------------
 
 loadCountries();

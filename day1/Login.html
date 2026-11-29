@@ -10,6 +10,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="LoginStylesheet.css" />
+    <link rel="stylesheet" href="../index.css" />
 </head>
 
 <body>
@@ -42,7 +43,7 @@
         </section>
         <section class="login-section">
 
-            <form class="login-card" id="loginForm" novalidate>
+            <form class="login-card" id="loginForm">
 
                 <div class="logo-container">
                     <img
@@ -63,6 +64,7 @@
                         name="email"
                         placeholder="Enter your email"
                         autocomplete="username"
+                        required
                     >
 
                     <small
@@ -86,6 +88,8 @@
                             name="password"
                             placeholder="Enter your password"
                             autocomplete="current-password"
+                            minlength="8"
+                            required
                         >
                     </div>
 
@@ -107,6 +111,5 @@
             </form>
         </section>
     </main>
-    <script src="Login.js"></script>
 </body>
 </html>

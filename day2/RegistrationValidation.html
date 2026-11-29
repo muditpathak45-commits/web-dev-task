@@ -11,6 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="RegistrationValidation.css" />
+    <link rel="stylesheet" href="../index.css" />
 
   </head>
 
@@ -29,6 +30,10 @@
                 name="fullname"
                 class="form-control"
                 placeholder="Enter your full name"
+                minlength="3"
+                maxlength="60"
+                pattern="[\p{L}]+(?: [\p{L}]+)*"
+                title="Enter at least 3 letters. Use single spaces between names; numbers and symbols are not allowed."
                 required
               />
               <small id="fullname-error" aria-live="polite"></small>
@@ -151,6 +156,8 @@
                 rows="4"
                 class="form-control"
                 placeholder="Enter your address"
+                minlength="5"
+                maxlength="300"
                 required
               ></textarea>
               <small id="address-error" aria-live="polite"></small>
@@ -158,7 +165,7 @@
 
             <div class="form-group mb-3">
               <label for="country">Country <span class="required">*</span></label>
-              
+
               <select id="country" name="country" class="form-select mt-2" required>
                 <option value=""> Select Country </option>
               </select>
@@ -166,7 +173,8 @@
             </div>
 
             <div class="form-group mb-3">
-              
+
+              <label for="state">State <span class="required">*</span></label>
               <select id="state" name="state" class="form-select mt-2" required disabled>
                 <option value="">Select Country first </option>
               </select>
@@ -183,7 +191,7 @@
                 <div class="bottom-links">
                 <a href="Loginvalidation.html">Already have an account? Login</a>
             </div>
-              
+
             </div>
         </div>
       </div>

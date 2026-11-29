@@ -30,9 +30,13 @@
                 name="fullName"
                 class="form-control"
                 placeholder="Enter your full name"
+                minlength="3"
+                maxlength="60"
+                pattern="[\p{L}]+(?: [\p{L}]+)*"
+                title="Enter at least 3 letters. Use single spaces between names; numbers and symbols are not allowed."
                 required
               />
-              
+
             </div>
 
             <div class="form-group mb-3">
@@ -43,6 +47,7 @@
                 name="email"
                 class="form-control"
                 placeholder="Enter your email"
+                autocomplete="email"
                 required
               />
             </div>
@@ -55,6 +60,10 @@
                 name="mobile"
                 class="form-control"
                 placeholder="Enter mobile number"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Enter a 10-digit mobile number."
                 required
               />
             </div>
@@ -66,6 +75,7 @@
                 id="dob"
                 name="dob"
                 class="form-control"
+                max="9999-12-31"
                 required
               />
             </div>
@@ -89,9 +99,11 @@
                   name="password"
                   class="form-control"
                   placeholder="Enter password"
+                  minlength="8"
+                  title="Use at least 8 characters, including a number and a special character."
                   required
                 />
-               
+
               </div>
             </div>
 
@@ -104,9 +116,11 @@
                   name="confirmPassword"
                   class="form-control"
                   placeholder="Confirm password"
+                  minlength="8"
+                  title="Use at least 8 characters, including a number and a special character."
                   required
                 />
-                
+
               </div>
             </div>
 
@@ -118,6 +132,8 @@
                 rows="4"
                 class="form-control"
                 placeholder="Enter your address"
+                minlength="5"
+                maxlength="300"
                 required
               ></textarea>
             </div>
@@ -130,7 +146,7 @@
                 class="form-control search-input"
                 placeholder="Search country"
               />
-              <select id="country" name="country" class="form-select mt-2">
+              <select id="country" name="country" class="form-select mt-2" required>
                 <option value=""> Select Countries</option>
               </select>
             </div>
@@ -144,7 +160,7 @@
                 placeholder="Search state"
                 disabled
               />
-              <select id="state" name="state" class="form-select mt-2" disabled>
+              <select id="state" name="state" class="form-select mt-2" required disabled>
                 <option value="">Select Country first</option>
               </select>
             </div>
