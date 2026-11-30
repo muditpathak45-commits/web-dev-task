@@ -1,6 +1,7 @@
 const nameInput = document.getElementById("fullname");
 const emailInput = document.getElementById("email");
 const mobileInput = document.getElementById("mobile");
+const mobileCodeSelect = document.getElementById("mobile-code");
 const dobInput = document.getElementById("dob");
 const genderInput = document.getElementById("gender");
 const passwordInput = document.getElementById("password");
@@ -79,6 +80,7 @@ function validateEmail() {
 
 
 function validateMobile() {
+    mobileInput.value = mobileInput.value.replace(/[^0-9]/g, "").slice(0, 10);
     const mobile = mobileInput.value.trim();
 
     const mobilePattern = /^[0-9]{10}$/;
@@ -221,6 +223,26 @@ countrySelect.addEventListener("change", function () {
     loadStates(this.value);
     clearError(countrySelect);
     clearError(stateSelect);
+
+    const countryCodes = {
+        "India": "+91",
+        "United States": "+1",
+        "United Kingdom": "+44",
+        "Australia": "+61",
+        "United Arab Emirates": "+971",
+        "Nepal": "+977",
+        "Bangladesh": "+880",
+        "Sri Lanka": "+94",
+        "China": "+86",
+        "Japan": "+81",
+        "Germany": "+49",
+        "France": "+33",
+        "Singapore": "+65"
+    };
+
+    if (countryCodes[this.value]) {
+        mobileCodeSelect.value = countryCodes[this.value];
+    }
 });
 
 function setPasswordVisibility(input, button, isVisible) {
@@ -257,6 +279,41 @@ nameInput.addEventListener("input", validateName);
 emailInput.addEventListener("input", validateEmail);
 
 mobileInput.addEventListener("input", validateMobile);
+
+mobileInput.addEventListener("keydown", function (event) {
+    const allowedKeys = [
+        "Backspace",
+        "Delete",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Tab",
+        "Home",
+        "End"
+    ];
+
+    if (
+        event.key.length === 1 &&
+        !/^[0-9]$/.test(event.key) &&
+        !event.ctrlKey &&
+        !event.metaKey
+    ) {
+        event.preventDefault();
+    }
+
+    if (allowedKeys.includes(event.key) || event.ctrlKey || event.metaKey) {
+        return;
+    }
+});
+
+mobileInput.addEventListener("paste", function (event) {
+    event.preventDefault();
+    const pastedText = (event.clipboardData || window.clipboardData).getData("text");
+    const digits = pastedText.replace(/[^0-9]/g, "").slice(0, 10);
+    mobileInput.value = digits;
+    validateMobile();
+});
 
 dobInput.addEventListener("change", function () {
     if (dobInput.value && dobInput.value > dobInput.max) {
@@ -355,6 +412,7 @@ form.addEventListener("submit", function (event) {
 
 form.addEventListener("reset", function () {
     successMessage.textContent = "";
+    mobileCodeSelect.value = "+91";
     setPasswordVisibility(passwordInput, passwordToggle, false);
     setPasswordVisibility(confirmPasswordInput, confirmPasswordToggle, false);
     form.querySelectorAll("small").forEach(function (errorElement) {

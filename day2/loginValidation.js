@@ -89,7 +89,7 @@ form.addEventListener("submit", function (event) {
     const isPasswordValid = validatePassword();
 
     if (isEmailValid && isPasswordValid) {
-        window.location.href = "../day3/User.html";
+        window.location.href = "../day5/Dashboard.html";
     } else {
         statusMessage.textContent = "";
     }

@@ -72,6 +72,23 @@ input[type="password"]::-ms-clear {
   gap: 8px;
 }
 
+.mobile-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.mobile-code {
+  width: 92px;
+  flex: 0 0 92px;
+  text-align: center;
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+}
+
+.mobile-input-group .form-control {
+  min-width: 0;
+}
+
 .password-box .form-control {
   flex: 1;
   min-width: 0;

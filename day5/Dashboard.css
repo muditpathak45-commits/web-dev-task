@@ -39,6 +39,7 @@ h6 {
 .dashboard-header .container-fluid {
     padding-right: 0;
     padding-left: 0;
+    text-align: center;
 }
 
 .card-panel {
