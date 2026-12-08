@@ -1,7 +1,6 @@
 const nameInput = document.getElementById("fullname");
 const emailInput = document.getElementById("email");
 const mobileInput = document.getElementById("mobile");
-const mobileCodeSelect = document.getElementById("mobile-code");
 const dobInput = document.getElementById("dob");
 const genderInput = document.getElementById("gender");
 const passwordInput = document.getElementById("password");
@@ -179,16 +178,7 @@ async function loadStates(country) {
 
     try {
         const response = await fetch(
-            "https://countriesnow.space/api/v0.1/countries/states",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    country: country
-                })
-            }
+            `https://countriesnow.space/api/v0.1/countries/states/q?country=${encodeURIComponent(country)}`
         );
 
         if (!response.ok) {
@@ -196,6 +186,10 @@ async function loadStates(country) {
         }
 
         const result = await response.json();
+
+        if (result.error || !result.data || !Array.isArray(result.data.states)) {
+            throw new Error(result.msg || "State API returned an invalid response");
+        }
 
         result.data.states.forEach(function (state) {
             const option = document.createElement("option");
@@ -223,26 +217,6 @@ countrySelect.addEventListener("change", function () {
     loadStates(this.value);
     clearError(countrySelect);
     clearError(stateSelect);
-
-    const countryCodes = {
-        "India": "+91",
-        "United States": "+1",
-        "United Kingdom": "+44",
-        "Australia": "+61",
-        "United Arab Emirates": "+971",
-        "Nepal": "+977",
-        "Bangladesh": "+880",
-        "Sri Lanka": "+94",
-        "China": "+86",
-        "Japan": "+81",
-        "Germany": "+49",
-        "France": "+33",
-        "Singapore": "+65"
-    };
-
-    if (countryCodes[this.value]) {
-        mobileCodeSelect.value = countryCodes[this.value];
-    }
 });
 
 function setPasswordVisibility(input, button, isVisible) {
@@ -403,7 +377,9 @@ form.addEventListener("submit", function (event) {
         isConfirmPasswordValid &&
         isFormValid
     ) {
-        successMessage.textContent = "Registration successful! Redirecting to login...";
+        const profileKey = `task-user-name:${encodeURIComponent(emailInput.value.trim().toLowerCase())}`;
+        localStorage.setItem(profileKey, nameInput.value.trim());
+        successMessage.textContent = "Registration successful! Redirecting to login";
         window.setTimeout(function () {
             window.location.href = "Loginvalidation.html";
         }, 1200);
@@ -412,7 +388,6 @@ form.addEventListener("submit", function (event) {
 
 form.addEventListener("reset", function () {
     successMessage.textContent = "";
-    mobileCodeSelect.value = "+91";
     setPasswordVisibility(passwordInput, passwordToggle, false);
     setPasswordVisibility(confirmPasswordInput, confirmPasswordToggle, false);
     form.querySelectorAll("small").forEach(function (errorElement) {

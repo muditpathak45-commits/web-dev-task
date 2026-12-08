@@ -22,6 +22,16 @@ h1{
     font-weight: 700;
 }
 
+h1.page-title {
+    color: #163758;
+    font-size: clamp(26px, 3vw, 36px);
+    text-align: center;
+}
+
+.api-page-heading {
+    text-align: center;
+}
+
 .table{
     background: white;
 }
@@ -38,41 +48,58 @@ h1{
 
 .page-link{
     cursor:pointer;
-}
-/* Column headings */
-.table thead th:nth-child(1) {
-    background-color: #220654  !important; /* Name */
-    color: white;
+    color: #163758;
 }
 
-.table thead th:nth-child(2) {
-    background-color: #220654 !important; /* Email */
-    color: white;
+.page-link:hover {
+    color: #DC1D47;
 }
 
+.page-item.active .page-link {
+    background-color: #163758;
+    border-color: #163758;
+    color: #fff;
+}
+
+.table thead th:nth-child(1),
+.table thead th:nth-child(2),
 .table thead th:nth-child(3) {
-    background-color: #220654  !important; /* Status */
+    background-color: #163758 !important;
     color: white;
 }
 
-.table tbody td:nth-child(1) {
-    background-color: #ecf7f9;
-}
-
-.table tbody td:nth-child(2) {
-    background-color: #ecf7f9;
-}
-
+.table tbody td:nth-child(1),
+.table tbody td:nth-child(2),
 .table tbody td:nth-child(3) {
     background-color: #ecf7f9;
 }
 
 #userTableBody .badge.bg-success {
-    background-color: #220654  !important;
-    color: white;
+    background-color: #163758 !important;
+    color: #ffffff;
 }
 
 #userTableBody .badge.bg-secondary {
-    background-color: #d31414 !important;
-    color: white;
+    background-color: #DC1D47 !important;
+    color: #ffffff;
+}
+
+#userTableBody td:nth-child(3),
+.table thead th:nth-child(3) {
+    text-align: center;
+}
+
+#userTableBody .badge {
+    width: 6rem;
+    height: 2rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 0;
+    box-shadow: 0 5px 12px rgba(22, 55, 88, 0.16);
 }

@@ -39,7 +39,7 @@ function validatePassword() {
     const password = passwordInput.value;
 
     if (password.trim() === "") {
-        showError(passwordInput, "Password is required *");
+        showError(passwordInput, "Password is required.");
         return false;
     }
 
@@ -89,6 +89,7 @@ form.addEventListener("submit", function (event) {
     const isPasswordValid = validatePassword();
 
     if (isEmailValid && isPasswordValid) {
+        sessionStorage.setItem("task-current-user-email", emailInput.value.trim());
         window.location.href = "../day5/Dashboard.html";
     } else {
         statusMessage.textContent = "";

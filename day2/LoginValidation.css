@@ -38,7 +38,7 @@ h6 {
     justify-content: center;
     align-items: center;
     padding: 40px;
-    background: linear-gradient(135deg, #133758, #163758);
+    background: #163758;
 }
 
 .advertisement-content {
@@ -73,8 +73,9 @@ h6 {
 }
 
 .page-title {
-    font-size: 36px;
-    color: #2d2d32;
+    font-size: 50px;
+    color: #163758;
+    font-weight: 650;
     margin: 25px 7%;
 }
 
@@ -88,8 +89,7 @@ h6 {
     width: 40%;
     min-height: 100vh;
     min-height: 100svh;
-    background-color: #e9eeff;
-    display: flex;
+    background-color: #f2f0ef;
     justify-content: center;
     align-items: center;
     padding: 24px;
@@ -112,19 +112,21 @@ h6 {
 
 .form-group {
     margin-bottom: 12px;
+    font-weight: 600;
 }
+
 
 .form-error {
     display: block;
     min-height: 1em;
     margin-top: 4px;
-    color: #c62828;
-    font-size: 13px;
+    color: #DC1D47;
+    font-size: 12px;
 }
 
 .form-status {
     margin: 12px 0 0;
-    color: #237a3b;
+    color: #Dc1d47;
     text-align: center;
 }
 
@@ -148,8 +150,8 @@ h6 {
 
 .form-group input[type="email"]:focus,
 .form-group .password-row input:focus {
-    border-color: #5145cd;
-    box-shadow: 0 0 4px rgba(81, 69, 205, 0.25);
+    border-color: #163758;
+    box-shadow: 0 0 4px rgba(22, 55, 88, 0.25);
 }
 
 input[type="password"]::-ms-reveal,
@@ -190,7 +192,7 @@ input[type="password"]::-ms-clear {
 }
 
 .password-toggle:focus-visible {
-    outline: 2px solid #5145cd;
+    outline: 2px solid #163758;
     outline-offset: 2px;
 }
 
@@ -212,45 +214,13 @@ input[type="password"]::-ms-clear {
     display: block;
 }
 
-.remember-me {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    margin-top: 3px;
-    margin-bottom: 12px;
-}
-
-.remember-me .form-error {
-    min-height: 0;
-    margin: 2px 0 0;
-    font-size: 13px;
-}
-
-.remember-me input {
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    cursor: pointer;
-}
-
-.remember-me label {
-    font-size: clamp(12px, 1.1vw, 14px);
-    color: #444;
-    cursor: pointer;
-    margin-bottom: 4px;
-}
 
 .login-button {
     width: 100%;
     height: clamp(40px, 4vw, 52px);
     border: none;
     border-radius: 7px;
-    background: linear-gradient(
-        90deg,
-        #3c218d,
-        #5964f2
-    );
+    background: #163758;
 
     color: white;
     font-size: clamp(13px, 1.2vw, 16px);
@@ -261,21 +231,22 @@ input[type="password"]::-ms-clear {
 
 .login-button:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(63, 50, 180, 0.3);
+    box-shadow: 0 4px 10px rgba(220, 29, 71, 0.2);
 }
 
 .login-button:focus {
-    outline: 3px solid rgba(81, 69, 205, 0.25);
+    outline: 3px solid rgba(22, 55, 88, 0.25);
 }
 
 .bottom-links {
     display: flex;
-    justify-content: space-between;
+    text-align: right !important;
+    justify-content: Right;
     margin-top: 18px;
 }
 
 .bottom-links a {
-    color: #392b78;
+    color: #dc1d47;
     text-decoration: none;
     font-size: clamp(12px, 1.1vw, 14px);
     font-weight: bold;

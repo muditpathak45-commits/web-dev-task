@@ -1,0 +1,33 @@
+<div class="task-header-component">
+  <header class="task-nav-header">
+    <div class="task-nav-header-left">
+      <div class="task-nav-logo">
+        <img
+          src="https://jeebly.com/wp-content/uploads/2022/01/og-image-2.jpg"
+          alt="Jeebly logo"
+        >
+      </div>
+    </div>
+    <div class="task-nav-header-right">
+      <button class="task-nav-profile" type="button" data-profile-trigger aria-haspopup="dialog">
+        <span class="task-nav-user-avatar" data-user-initials aria-hidden="true">GU</span>
+        <span class="task-nav-user-text">
+          <span class="task-nav-user-name" data-user-name>Guest</span>
+          <span class="task-nav-user-email" data-user-email>Not signed in</span>
+        </span>
+      </button>
+    </div>
+  </header>
+  <div class="task-account-backdrop" data-account-modal hidden>
+    <section class="task-account-modal" role="dialog" aria-modal="true" aria-labelledby="task-account-title">
+      <button class="task-account-close" type="button" data-modal-close aria-label="Close dialog">&times;</button>
+      <h2 id="task-account-title">Account</h2>
+      <p class="task-account-name" data-modal-user-name>Guest</p>
+      <p class="task-account-email" data-modal-user-email>Not signed in</p>
+      <div class="task-account-actions">
+        <button class="task-account-cancel" type="button" data-modal-close>Cancel</button>
+        <button class="task-account-logout" type="button" data-logout>Log out</button>
+      </div>
+    </section>
+  </div>
+</div>

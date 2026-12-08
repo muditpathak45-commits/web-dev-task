@@ -5,6 +5,12 @@ body {
     font-family: "Poppins", sans-serif;
 }
 
+.page-title {
+    color: #163758;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+}
+
 h1,
 h2,
 h3,
@@ -14,9 +20,69 @@ h6 {
     font-family: "Montserrat", sans-serif;
 }
 
-.edit-btn,
-.delete-btn {
-    margin-right: 1px;
+.status-column,
+.action-column {
+    text-align: center;
+}
+
+.user-status-badge {
+    width: 6rem;
+    height: 2rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 0;
+    box-shadow: 0 5px 12px rgba(22, 55, 88, 0.16);
+}
+
+
+.active-status-badge {
+    background-color: #163758;
+    color: #ffffff;
+}
+
+.inactive-status-badge {
+    background-color: #DC1D47;
+    color: #ffffff;
+}
+
+.action-column {
+    white-space: nowrap;
+}
+
+.action-column .btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    border: 0;
+    box-shadow: 0 5px 12px rgba(22, 55, 88, 0.16);
+}
+
+.action-column .btn svg {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.action-column .edit-btn {
+    margin-right: 4px;
 }
 
 #searchUser {
@@ -29,7 +95,13 @@ h6 {
 .mudit-pathak {
     margin-bottom: 0;
     background-color: #163758;
-    border-radius: 15px;
+    border-radius: 13px;
+}
+.mudit-pathak h1 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0;
 }
 .card.shadow-sm.mb-4 {
     background-color: transparent;
@@ -39,56 +111,24 @@ h6 {
 table {
     margin-bottom: 0;
 }
-/* Edit button */
-.edit-btn {
-    background-color: #163758 !important;
-    border-color: #163758 !important;
-    color: #ffffff !important;
-}
-
-.edit-btn:hover {
-    background-color: #163758 !important;
-    border-color: #163758 !important;
-}
 
 .required {
     color: #DC1D47;
     font-weight: bold;
 }
-/* Delete button */
-.delete-btn {
-    background-color: #DC1D47 !important;
-    border-color: #DC1D47 !important;
-    color: #ffffff !important;
-}
 
-.delete-btn:hover {
-    background-color: #DC1D47 !important;
-    border-color: #DC1D47 !important;
-}
-/* Cancel button */
 .modal-footer .btn-secondary {
-    background-color: #DC1D47 !important;
-    border-color: #DC1D47 !important;
+    background-color: #163758 !important;
+    border-color: #163758 !important;
     color: #ffffff !important;
 }
 
-.modal-footer .btn-secondary:hover {
-    background-color: #565e64 !important;
-    border-color: #565e64 !important;
-}
-
-/* Save Changes button */
 .modal-footer .btn-success {
     background-color: #163758 !important;
     border-color: #163758 !important;
     color: #ffffff !important;
 }
 
-.modal-footer .btn-success:hover {
-    background-color: #3a0f8a !important;
-    border-color: #3a0f8a !important;
-}
 @media (max-width: 576px) {
 
     .container {

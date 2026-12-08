@@ -28,7 +28,7 @@ h6 {
 }
 .required{
   color: #DC1D47;
-  font-weight: extra bold;
+  font-weight: bold;
 
 }
 
@@ -38,7 +38,14 @@ h6 {
 }
 
 h1 {
-  color: #1f1f3d;
+  color: #163758;
+  font-size: clamp(26px, 3vw, 36px);
+
+}
+
+h1.page-title {
+  font-weight: 700;
+  text-align: center;
 }
 
 label {
@@ -57,8 +64,8 @@ label {
 
 .form-control:focus,
 .form-select:focus {
-  border-color: #5b68ff;
-  box-shadow: 0 0 0 0.2rem rgba(91, 104, 255, 0.15);
+  border-color: #163758;
+  box-shadow: 0 0 0 0.2rem rgba(22, 55, 88, 0.15);
 }
 
 input[type="password"]::-ms-reveal,
@@ -75,14 +82,6 @@ input[type="password"]::-ms-clear {
 .mobile-input-group {
   display: flex;
   gap: 8px;
-}
-
-.mobile-code {
-  width: 92px;
-  flex: 0 0 92px;
-  text-align: center;
-  padding-left: 0.65rem;
-  padding-right: 0.65rem;
 }
 
 .mobile-input-group .form-control {
@@ -117,7 +116,7 @@ input[type="password"]::-ms-clear {
 }
 
 .password-toggle:focus-visible {
-  outline: 2px solid #5145cd;
+  outline: 2px solid #163758;
   outline-offset: 2px;
 }
 
@@ -138,10 +137,6 @@ input[type="password"]::-ms-clear {
 .password-toggle[aria-pressed="true"] .eye-slash {
   display: block;
 }
-.search-input {
-  margin-bottom: 0.5rem;
-}
-
 .submit-btn,
 .reset-btn {
   border-radius: 12px;
@@ -150,13 +145,13 @@ input[type="password"]::-ms-clear {
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #2d1b69 0%, #5b68ff 100%);
+  background: #163758;
   color: #fff;
   border: none;
 }
 
 .submit-btn:hover {
-  background: linear-gradient(135deg, #241754 0%, #4d5ef6 100%);
+  background: #163758;
   color: #fff;
 }
 
@@ -167,7 +162,9 @@ input[type="password"]::-ms-clear {
 }
 
 .reset-btn:hover {
-  background-color: #c8cbe3;
+  background-color: #163758;
+  border-color: #163758;
+  color: #fff;
 }
 
 small {
@@ -184,13 +181,13 @@ small {
 }
 
 .registration-container a {
-  color: #2c0b7a;
+  color: #163758;
   text-decoration: none;
   font-weight: 500;
 }
 
 .registration-container a:hover {
-  color: #5b68ff;
+  color: #DC1D47;
   text-decoration: underline;
 }
 

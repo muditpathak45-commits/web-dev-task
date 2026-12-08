@@ -9,6 +9,7 @@ const state = {
     editingId: null,
     deletingId: null,
     isLoading: false,
+    employeeFormSubmitted: false,
 };
 let alertTimer = null;
 
@@ -28,6 +29,13 @@ const elements = {
     alertBox: document.getElementById('alertBox'),
     detailModalBody: document.getElementById('detailModalBody'),
     employeeForm: document.getElementById('employeeForm'),
+    resetEmployeeFormBtn: document.getElementById('resetEmployeeFormBtn'),
+    employeeNameError: document.getElementById('employeeNameError'),
+    employeeEmailError: document.getElementById('employeeEmailError'),
+    employeeMobileError: document.getElementById('employeeMobileError'),
+    employeeDepartmentError: document.getElementById('employeeDepartmentError'),
+    employeeJoiningDateError: document.getElementById('employeeJoiningDateError'),
+    employeeStatusError: document.getElementById('employeeStatusError'),
     employeeFormTitle: document.getElementById('employeeFormTitle'),
     formError: document.getElementById('formError'),
     addEmployeeBtn: document.getElementById('addEmployeeBtn'),
@@ -38,6 +46,15 @@ const elements = {
     employeeDepartment: document.getElementById('employeeDepartment'),
     employeeJoiningDate: document.getElementById('employeeJoiningDate'),
     employeeStatus: document.getElementById('employeeStatus'),
+};
+
+const employeeFormFields = {
+    name: { input: elements.employeeName, error: elements.employeeNameError },
+    email: { input: elements.employeeEmail, error: elements.employeeEmailError },
+    mobile: { input: elements.employeeMobile, error: elements.employeeMobileError },
+    department: { input: elements.employeeDepartment, error: elements.employeeDepartmentError },
+    joiningDate: { input: elements.employeeJoiningDate, error: elements.employeeJoiningDateError },
+    status: { input: elements.employeeStatus, error: elements.employeeStatusError },
 };
 
 const today = new Date();
@@ -349,17 +366,18 @@ function renderTable(filteredEmployees) {
     const paginatedEmployees = filteredEmployees.slice(startIndex, startIndex + PAGE_SIZE);
 
     paginatedEmployees.forEach(function (employee) {
+        const isActive = normalizeValue(employee.status) === 'active';
         const row = document.createElement('tr');
         row.innerHTML = `
             <td><strong>${escapeHtml(employee.name)}</strong></td>
             <td>${escapeHtml(employee.email)}</td>
             <td>${escapeHtml(employee.department)}</td>
             <td>${formatProjectSummary(employee)}</td>
-            <td><span class="badge ${employee.status === 'Active' ? 'active-badge' : 'inactive-badge'}">${escapeHtml(employee.status)}</span></td>
-            <td>
-                <button type="button" class="btn btn-sm me-1 view-btn" data-action="view" data-id="${employee.id}">View</button>
-                <button type="button" class="btn btn-sm me-1 edit-btn" data-action="edit" data-id="${employee.id}">Edit</button>
-                <button type="button" class="btn btn-sm delete-btn" data-action="delete" data-id="${employee.id}">Delete</button>
+            <td class="status-column"><button type="button" class="badge status-badge status-toggle ${isActive ? 'active-badge' : 'inactive-badge'}" aria-pressed="${isActive}" aria-label="Toggle employee status" data-action="toggle-status" data-id="${employee.id}">${isActive ? 'Active' : 'Inactive'}</button></td>
+            <td class="action-column">
+                <button type="button" class="btn btn-sm me-1 view-btn" aria-label="View" title="View" data-action="view" data-id="${employee.id}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                <button type="button" class="btn btn-sm me-1 edit-btn" aria-label="Edit" title="Edit" data-action="edit" data-id="${employee.id}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
+                <button type="button" class="btn btn-sm delete-btn" aria-label="Delete" title="Delete" data-action="delete" data-id="${employee.id}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>
             </td>
         `;
         tableBody.appendChild(row);
@@ -376,6 +394,29 @@ function renderDashboard() {
 
     renderTable(filteredEmployees);
     renderPagination(filteredEmployees);
+}
+
+async function toggleEmployeeStatus(employeeId, button) {
+    const employee = employees.find(function (item) {
+        return item.id === employeeId;
+    });
+    if (!employee) return;
+
+    button.disabled = true;
+    const nextStatus = employee.status === 'Active' ? 'Inactive' : 'Active';
+
+    try {
+        const updated = await updateEmployee(employeeId, { status: nextStatus });
+        const index = employees.findIndex(function (item) {
+            return item.id === employeeId;
+        });
+        if (index !== -1) employees[index] = updated;
+        renderDashboard();
+    } catch (error) {
+        console.error(error);
+        button.disabled = false;
+        showAlert('Unable to update employee status. Please try again.', 'error', false);
+    }
 }
 
 function openModal(modalId) {
@@ -443,9 +484,11 @@ async function showEmployeeDetails(employeeId) {
 function resetEmployeeForm() {
     elements.employeeForm.reset();
     state.editingId = null;
+    state.employeeFormSubmitted = false;
     elements.employeeFormTitle.textContent = 'Add Employee';
     elements.formError.classList.add('d-none');
     elements.formError.textContent = '';
+    renderEmployeeFieldErrors({});
 }
 
 function populateFormForEdit(employeeId) {
@@ -456,6 +499,7 @@ function populateFormForEdit(employeeId) {
     if (!employee) return;
 
     state.editingId = employee.id;
+    state.employeeFormSubmitted = false;
     elements.employeeFormTitle.textContent = 'Edit Employee';
     elements.employeeName.value = employee.name;
     elements.employeeEmail.value = employee.email;
@@ -465,6 +509,7 @@ function populateFormForEdit(employeeId) {
     elements.employeeStatus.value = employee.status;
     elements.formError.classList.add('d-none');
     elements.formError.textContent = '';
+    renderEmployeeFieldErrors({});
     openModal('employeeFormModal');
 }
 
@@ -480,30 +525,67 @@ function getEmployeeFormValues() {
 }
 
 function validateEmployeeForm(values) {
-    if (values.name.length < 3 || !/^\p{L}+(?: \p{L}+)*$/u.test(values.name)) return 'Name must be at least 3 letters and contain only letters and single spaces.';
-    if (!values.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) return 'Please enter a valid email.';
+    const errors = {};
 
-    const emailTaken = employees.some(function (employee) {
-        return normalizeValue(employee.email) === normalizeValue(values.email) && employee.id !== state.editingId;
+    if (values.name.length < 3 || !/^\p{L}+(?: \p{L}+)*$/u.test(values.name)) {
+        errors.name = 'Enter at least 3 letters. Use only letters and single spaces.';
+    }
+
+    if (!values.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+        errors.email = 'Enter a valid email address.';
+    } else {
+        const emailTaken = employees.some(function (employee) {
+            return normalizeValue(employee.email) === normalizeValue(values.email) && employee.id !== state.editingId;
+        });
+        if (emailTaken) errors.email = 'This email is already used by another employee.';
+    }
+
+    if (!/^[0-9]{10}$/.test(values.mobile)) {
+        errors.mobile = 'Enter a 10-digit mobile number.';
+    }
+
+    if (!values.department) {
+        errors.department = 'Select a department.';
+    }
+
+    if (!values.joiningDate || Number.isNaN(new Date(values.joiningDate).getTime())) {
+        errors.joiningDate = 'Enter joining date.';
+    } else if (values.joiningDate > elements.employeeJoiningDate.max) {
+        errors.joiningDate = 'Joining date cannot be in the future.';
+    }
+
+    if (!values.status) {
+        errors.status = 'Select an employee status.';
+    }
+
+    return errors;
+}
+
+function renderEmployeeFieldErrors(errors) {
+    Object.keys(employeeFormFields).forEach(function (fieldName) {
+        const field = employeeFormFields[fieldName];
+        const message = errors[fieldName] || '';
+        field.error.textContent = message;
+        field.input.classList.toggle('is-invalid', Boolean(message));
+
+        if (message) {
+            field.input.setAttribute('aria-invalid', 'true');
+        } else {
+            field.input.removeAttribute('aria-invalid');
+        }
     });
-    if (emailTaken) return 'This email is already used by another employee.';
-
-    if (!/^[0-9]{10}$/.test(values.mobile)) return 'Mobile number must contain exactly 10 digits.';
-    if (!values.department) return 'Please select a department.';
-    if (!values.joiningDate || Number.isNaN(new Date(values.joiningDate).getTime())) return 'Enter a valid joining date.';
-    if (values.joiningDate > elements.employeeJoiningDate.max) return 'Joining date cannot be in the future.';
-    if (!values.status) return 'Please select a status.';
-    return '';
 }
 
 async function handleEmployeeSubmit(event) {
     event.preventDefault();
+    state.employeeFormSubmitted = true;
+    elements.formError.classList.add('d-none');
+    elements.formError.textContent = '';
     const values = getEmployeeFormValues();
-    const error = validateEmployeeForm(values);
+    const errors = validateEmployeeForm(values);
+    renderEmployeeFieldErrors(errors);
 
-    if (error) {
-        elements.formError.textContent = error;
-        elements.formError.classList.remove('d-none');
+    if (Object.keys(errors).length) {
         return;
     }
 
@@ -627,6 +709,28 @@ function bindEvents() {
     });
 
     elements.employeeForm.addEventListener('submit', handleEmployeeSubmit);
+    const revalidateEmployeeForm = function () {
+        elements.formError.classList.add('d-none');
+        elements.formError.textContent = '';
+
+        if (state.employeeFormSubmitted) {
+            renderEmployeeFieldErrors(validateEmployeeForm(getEmployeeFormValues()));
+        }
+    };
+    elements.employeeForm.addEventListener('input', revalidateEmployeeForm);
+    elements.employeeForm.addEventListener('change', revalidateEmployeeForm);
+    elements.resetEmployeeFormBtn.addEventListener('click', function () {
+        if (state.editingId !== null) {
+            populateFormForEdit(state.editingId);
+            return;
+        }
+
+        elements.employeeForm.reset();
+        state.employeeFormSubmitted = false;
+        elements.formError.classList.add('d-none');
+        elements.formError.textContent = '';
+        renderEmployeeFieldErrors({});
+    });
     elements.confirmDeleteBtn.addEventListener('click', handleDeleteConfirmation);
 
     document.body.addEventListener('click', function (event) {
@@ -635,6 +739,10 @@ function bindEvents() {
             const action = actionTarget.getAttribute('data-action');
             const employeeId = Number(actionTarget.getAttribute('data-id'));
 
+            if (action === 'toggle-status') {
+                toggleEmployeeStatus(employeeId, actionTarget);
+                return;
+            }
             if (action === 'view') showEmployeeDetails(employeeId);
             if (action === 'edit') populateFormForEdit(employeeId);
             if (action === 'delete') confirmDeleteEmployee(employeeId);

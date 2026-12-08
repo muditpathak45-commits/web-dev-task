@@ -3,7 +3,6 @@ const users = [
   { id: 2, name: "Aman Sharma", email: "aman@gmail.com", status: "Active" },
   { id: 3, name: "Ram", email: "ram@gmail.com", status: "Inactive" },
 ];
-
 const getEl = (id) => document.getElementById(id);
 
 function renderTable() {
@@ -43,27 +42,33 @@ function renderTable() {
     emailCell.textContent = user.email;
 
     const statusCell = document.createElement("td");
+    statusCell.className = "status-column";
     const badge = document.createElement("span");
     badge.className =
-      user.status === "Active" ? "badge bg-success" : "badge bg-secondary";
+      user.status === "Active"
+        ? "badge user-status-badge active-status-badge"
+        : "badge user-status-badge inactive-status-badge";
     badge.textContent = user.status;
     statusCell.appendChild(badge);
 
     const actionCell = document.createElement("td");
+    actionCell.className = "action-column";
 
     const editBtn = document.createElement("button");
     editBtn.type = "button";
-    editBtn.className = "btn btn-primary btn-sm edit-btn";
+    editBtn.className = "btn btn-sm edit-btn";
     editBtn.dataset.action = "edit";
     editBtn.dataset.id = user.id;
-    editBtn.textContent = "Edit";
+    editBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
 
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
-    deleteBtn.className = "btn btn-danger btn-sm delete-btn";
+    deleteBtn.className = "btn btn-sm delete-btn";
     deleteBtn.dataset.action = "delete";
     deleteBtn.dataset.id = user.id;
-    deleteBtn.textContent = "Delete";
+    deleteBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
 
     actionCell.append(editBtn, deleteBtn);
     row.append(nameCell, emailCell, statusCell, actionCell);
@@ -133,11 +138,17 @@ document.addEventListener("click", function (event) {
   if (button.dataset.action === "delete") deleteUser(id);
 });
 
+
 document.addEventListener("submit", function (event) {
   if (event.target.id === "editForm") {
     event.preventDefault();
     saveEdit();
   }
+});
+document.getElementById("resetEditForm").addEventListener("click", function () {
+    getEl("editName").value = "";
+    getEl("editEmail").value = "";
+    getEl("editStatus").selectedIndex = -1;
 });
 
 renderTable();

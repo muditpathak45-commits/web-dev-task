@@ -1,0 +1,201 @@
+.task-nav-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 10px 24px;
+  background: linear-gradient(90deg, #f7f0f0 0%, #fbfafa 100%);
+  border-bottom: 1px solid #eeeaeb;
+}
+
+.task-nav-header-left,
+.task-nav-header-right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.task-nav-header-right {
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.task-nav-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-nav-profile:hover,
+.task-nav-profile:focus-visible {
+  background: #eeeaeb;
+}
+
+.task-nav-profile:focus-visible,
+.task-account-modal button:focus-visible {
+  outline: 2px solid #6b3f47;
+  outline-offset: 2px;
+}
+
+.task-nav-logo {
+  display: flex;
+  align-items: center;
+}
+
+.task-nav-logo img {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.task-nav-user-avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  color: #1b1b1b;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.task-nav-user-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.task-nav-user-name,
+.task-nav-user-email {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-nav-user-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1b1b1b;
+}
+
+.task-nav-user-email {
+  font-size: 0.8rem;
+  color: #444;
+}
+
+.task-account-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 45%);
+}
+
+.task-account-backdrop[hidden] {
+  display: none;
+}
+
+.task-account-modal {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 28px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 24%);
+}
+
+.task-account-modal h2 {
+  margin: 0 32px 20px 0;
+  color: #1b1b1b;
+  font-size: 1.25rem;
+}
+
+.task-account-name {
+  margin: 0 0 4px;
+  color: #1b1b1b;
+  font-weight: 700;
+}
+
+.task-account-email {
+  margin: 0;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+.task-account-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #444;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.task-account-close:hover {
+  background: #f2eeee;
+}
+
+.task-account-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.task-account-actions button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #d5ced0;
+  border-radius: 6px;
+  background: #Dc1d47;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.task-account-actions .task-account-logout {
+  border-color: #163758;
+  background: #163758;
+  color: #fff;
+}
+
+.task-account-actions .task-account-logout:hover {
+  background: #163758;
+}
+
+@media (max-width: 760px) {
+  .task-nav-header {
+    min-height: 64px;
+    padding: 10px 14px;
+  }
+
+  .task-nav-logo img {
+    height: 44px;
+    max-width: 130px;
+  }
+}

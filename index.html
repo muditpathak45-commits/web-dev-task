@@ -8,64 +8,16 @@
       content="Browse web development tasks organized by day."
     />
     <title>Web Development Tasks</title>
+    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="sidebar.css" />
+    <link rel="stylesheet" href="footer.css" />
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-content">
-        <div class="brand-lockup" aria-label="Jeebly logo">
-          <div class="task-nav-logo">
-            <img src="https://jeebly.com/wp-content/uploads/2022/01/og-image-2.jpg" alt="Jeebly logo">
-          </div>
-        </div>
-
-        <div class="header-user" aria-label="User profile">
-          <div class="user-avatar" aria-hidden="true">MJ</div>
-          <div class="user-meta">
-            <div class="user-name">Mudit Jeebly</div>
-            <div class="user-role">Jeebly LLC (HQ)</div>
-          </div>
-        </div>
-      </div>
-    </header>
-
     <div class="dashboard-layout" id="dashboardLayout">
-      <aside class="dashboard-sidebar" aria-label="Task navigation">
-        <button
-          class="dashboard-toggle"
-          type="button"
-          aria-label="Toggle sidebar"
-          aria-expanded="true"
-        >
-          ☰
-        </button>
-        <h2>Pages</h2>
-        <nav aria-label="Task pages">
-          <a class="nav-home" href="index.html" title="Dashboard" aria-current="page"><span class="nav-text">Dashboard</span></a>
-
-          <h3>Day 1</h3>
-          <a class="nav-register" href="day1/Registration.html" title="Registration"><span class="nav-text">Registration</span></a>
-          <a class="nav-login" href="day1/Login.html" title="Login"><span class="nav-text">Login</span></a>
-
-          <h3>Day 2</h3>
-          <a class="nav-shield" href="day2/RegistrationValidation.html" title="Registration Validation"><span class="nav-text">Registration V.</span></a>
-          <a class="nav-lock" href="day2/Loginvalidation.html" title="Login Validation"><span class="nav-text">Login V.</span></a>
-
-          <h3>Day 3</h3>
-          <a class="nav-users" href="day3/User.html" title="User Management"><span class="nav-text">User Man.</span></a>
-
-          <h3>Day 4</h3>
-          <a class="nav-code" href="day4/api.html" title="API Integration"><span class="nav-text">API Int.</span></a>
-
-          <h3>Day 5</h3>
-          <a class="nav-grid" href="day5/Dashboard.html" title="Employee Dashboard"><span class="nav-text">Employees</span></a>
-        </nav>
-      </aside>
-
       <main class="dashboard">
         <section class="intro" aria-labelledby="dashboard-title">
-          <h1 id="dashboard-title">Coding Tasks Dashboard</h1>
-          <p>Choose a day and open any task to get started.</p>
+          <h1 id="dashboard-title" class="page-title">Coding Tasks Dashboard</h1>
         </section>
 
         <section class="day-section" aria-labelledby="day-1-title">
@@ -189,38 +141,8 @@
         </section>
       </main>
     </div>
-
-
-
-    <script>
-      const dashboardLayout = document.getElementById("dashboardLayout");
-      const dashboardSidebar = document.querySelector(".dashboard-sidebar");
-      const dashboardToggle = document.querySelector(".dashboard-toggle");
-
-      const mobileQuery = window.matchMedia("(max-width: 760px)");
-
-      const setDashboardSidebarState = (isExpanded) => {
-        dashboardLayout.classList.toggle("sidebar-collapsed", !isExpanded);
-        dashboardSidebar.classList.toggle("is-collapsed", !isExpanded);
-        dashboardToggle.setAttribute("aria-expanded", String(isExpanded));
-      };
-
-      dashboardToggle.addEventListener("click", () => {
-        const isExpanded = dashboardToggle.getAttribute("aria-expanded") === "true";
-        setDashboardSidebarState(!isExpanded);
-      });
-
-      setDashboardSidebarState(!mobileQuery.matches);
-      mobileQuery.addEventListener("change", (event) => {
-        setDashboardSidebarState(!event.matches);
-      });
-
-      document.addEventListener("click", (event) => {
-        if (mobileQuery.matches && !dashboardSidebar.contains(event.target)) {
-          setDashboardSidebarState(false);
-        }
-      });
-
-    </script>
+    <script src="sidebar.js"></script>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
   </body>
 </html>
