@@ -6,9 +6,8 @@
   --page-bg: #f2f2f2;
   --ink: #222;
   --muted: #555;
-  --line: #d7d7d7;
+  --line: black;
 }
-
 
 
 * {
@@ -62,7 +61,7 @@ h2.page-title {
 .dashboard {
   min-width: 0;
   padding: 0 24px 24px;
-  background: #eceaf9;
+  background: #f2f0ef;
 }
 
 .intro {
@@ -110,9 +109,9 @@ h2.page-title {
   justify-content: center;
   width: 52px;
   height: 52px;
-  border: 1px solid #b8b8b8;
+  border: 1px solid ;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.6);
+  background: #f2f0ef;
   color: var(--navy);
   font-size: 1.25rem;
   font-weight: 700;
@@ -141,9 +140,9 @@ h2.page-title {
   flex-direction: column;
   min-width: 0;
   padding: 16px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid black;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.7);
+  background: #f2f0ef;
 }
 
 .task-card h3 {

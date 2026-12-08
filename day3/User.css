@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 
 body {
-    background-color: #f5f6f8;
+    background-color: #f2f0ef;
     font-family: "Poppins", sans-serif;
 }
 
@@ -92,17 +92,8 @@ h6 {
 .modal-content {
     border-radius: 10px;
 }
-.mudit-pathak {
-    margin-bottom: 0;
-    background-color: #163758;
-    border-radius: 13px;
-}
-.mudit-pathak h1 {
-    color: #ffffff;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 0;
-}
+
+
 .card.shadow-sm.mb-4 {
     background-color: transparent;
     border: none;
