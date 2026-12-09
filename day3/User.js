@@ -2,6 +2,9 @@ const users = [
   { id: 1, name: "Mudit Pathak", email: "MuditPathak@gmail.com", status: "Active" },
   { id: 2, name: "Aman Sharma", email: "aman@gmail.com", status: "Active" },
   { id: 3, name: "Ram", email: "ram@gmail.com", status: "Inactive" },
+  { id: 4, name: "Vrinda", email: "vrinda@gmail.com", status: "Active" },
+  { id: 5, name: "Rohit", email: "rohit@gmail.com", status: "Inactive" },
+  { id: 6, name: "Ramesh", email: "ramesh@gmail.com", status: "Active" },
 ];
 const getEl = (id) => document.getElementById(id);
 

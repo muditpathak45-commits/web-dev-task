@@ -1,4 +1,4 @@
-﻿@import url("https://fontsgoogleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap");
 
 body {
     background: #f2f0ef;
@@ -348,4 +348,14 @@ h6 {
     .table {
         min-width: 700px;
     }
+    .modal-footer .cancel-btn {
+    background-color: #163758 !important;
+    border-color: #163758 !important;
+    color: #fff !important;
+}
+
+.modal-footer .cancel-btn:hover {
+    background-color: #DC1D47 !important;
+    border-color: #DC1D47 !important;
+}
 }
