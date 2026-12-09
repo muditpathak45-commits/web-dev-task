@@ -58,10 +58,17 @@ const employeeFormFields = {
 };
 
 const today = new Date();
+const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+const lastDayOfNextMonth = new Date(
+    nextMonth.getFullYear(),
+    nextMonth.getMonth() + 1,
+    0
+).getDate();
+nextMonth.setDate(Math.min(today.getDate(), lastDayOfNextMonth));
 elements.employeeJoiningDate.max = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, '0'),
-    String(today.getDate()).padStart(2, '0')
+    nextMonth.getFullYear(),
+    String(nextMonth.getMonth() + 1).padStart(2, '0'),
+    String(nextMonth.getDate()).padStart(2, '0')
 ].join('-');
 
 function normalizeValue(value) {
@@ -551,7 +558,7 @@ function validateEmployeeForm(values) {
     if (!values.joiningDate || Number.isNaN(new Date(values.joiningDate).getTime())) {
         errors.joiningDate = 'Enter joining date.';
     } else if (values.joiningDate > elements.employeeJoiningDate.max) {
-        errors.joiningDate = 'Joining date cannot be in the future.';
+        errors.joiningDate = 'Joining date cannot be more than one month in the future.';
     }
 
     if (!values.status) {
