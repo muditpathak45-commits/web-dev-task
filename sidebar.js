@@ -4,11 +4,15 @@
   }
 
   const currentUrl = new URL(window.location.href);
-  const rootBase = /\/day\d+\//i.test(currentUrl.pathname)
-    ? new URL('..', currentUrl)
-    : new URL('.', currentUrl);
+  const rootBase = new URL('.', document.currentScript.src);
   const buildUrl = (relativePath) => new URL(relativePath, rootBase).href;
-  const normalizePath = (path) => path.replace(/\.html$/i, '').replace(/\/$/, '');
+  const normalizePath = (path) => {
+    const normalizedPath = path
+      .replace(/\/index(?:\.html)?$/i, '')
+      .replace(/\.html$/i, '')
+      .replace(/\/+$/, '');
+    return normalizedPath || '/';
+  };
 
   const sidebarResponse = await fetch(buildUrl('sidebar.html'));
   if (!sidebarResponse.ok) {
