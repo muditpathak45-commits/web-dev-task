@@ -1,11 +1,20 @@
+.task-header-component {
+  margin: 0px 0px 2px;
+}
+
+.task-header-component .task-nav-header {
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(22, 55, 88, 0.06);
+}
+
 .task-nav-header {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  min-height: 90px;
-  padding: 10px 24px;
-  background: #ffffff;
+  min-height: 108px;
+  padding: 0px 0px;
+  background: #f2f2f2;
   border-bottom: 2px solid #f2f2f2;
 }
 
@@ -18,7 +27,7 @@
 
 .task-nav-header-right {
   justify-content: flex-end;
-  gap: 12px;
+  gap: 1px;
 }
 
 .task-nav-profile {
@@ -49,14 +58,14 @@
 .task-nav-logo {
   display: flex;
   align-items: center;
-  background-color: #ffffff;
+  background-color: #f2f2f2;
 }
 
 .task-nav-logo img {
   display: block;
   width: auto;
   max-width: 180px;
-  height: 60px;
+  height: 72px;
   object-fit: contain;
 }
 

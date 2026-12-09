@@ -43,13 +43,21 @@ function renderTable() {
 
     const statusCell = document.createElement("td");
     statusCell.className = "status-column";
-    const badge = document.createElement("span");
-    badge.className =
+    const statusButton = document.createElement("button");
+    statusButton.type = "button";
+    statusButton.className =
       user.status === "Active"
         ? "badge user-status-badge active-status-badge"
         : "badge user-status-badge inactive-status-badge";
-    badge.textContent = user.status;
-    statusCell.appendChild(badge);
+    statusButton.dataset.action = "status";
+    statusButton.dataset.id = user.id;
+    statusButton.setAttribute("aria-pressed", String(user.status === "Active"));
+    statusButton.setAttribute(
+      "aria-label",
+      `Change ${user.name}'s status from ${user.status}`,
+    );
+    statusButton.textContent = user.status;
+    statusCell.appendChild(statusButton);
 
     const actionCell = document.createElement("td");
     actionCell.className = "action-column";
@@ -88,6 +96,16 @@ function deleteUser(id) {
   if (!confirmed) return;
 
   users.splice(index, 1);
+  renderTable();
+}
+
+function toggleUserStatus(id) {
+  const user = users.find(function (item) {
+    return item.id === id;
+  });
+  if (!user) return;
+
+  user.status = user.status === "Active" ? "Inactive" : "Active";
   renderTable();
 }
 
@@ -136,6 +154,7 @@ document.addEventListener("click", function (event) {
   const id = Number(button.dataset.id);
   if (button.dataset.action === "edit") openEditModal(id);
   if (button.dataset.action === "delete") deleteUser(id);
+  if (button.dataset.action === "status") toggleUserStatus(id);
 });
 
 

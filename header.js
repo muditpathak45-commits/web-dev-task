@@ -63,7 +63,7 @@
     }
 
     nameElement.textContent = displayName;
-    emailElement.textContent = email || 'Not signed in';
+    emailElement.textContent = email ? 'JEEBLY LLC (HQ)' : 'Not signed in';
     initialsElement.textContent = initials || 'GU';
     modalNameElement.textContent = displayName;
     modalEmailElement.textContent = email || 'Not signed in';

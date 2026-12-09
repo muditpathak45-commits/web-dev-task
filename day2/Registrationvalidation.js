@@ -319,7 +319,7 @@ addressInput.addEventListener("input", function () {
     }
 });
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
     successMessage.textContent = "";
 
@@ -377,12 +377,27 @@ form.addEventListener("submit", function (event) {
         isConfirmPasswordValid &&
         isFormValid
     ) {
-        const profileKey = `task-user-name:${encodeURIComponent(emailInput.value.trim().toLowerCase())}`;
-        localStorage.setItem(profileKey, nameInput.value.trim());
-        successMessage.textContent = "Registration successful! Redirecting to login";
-        window.setTimeout(function () {
-            window.location.href = "Loginvalidation.html";
-        }, 1200);
+        const email = emailInput.value.trim();
+        const credentialsKey = TaskAuth.credentialKey(email);
+        const profileKey = `task-user-name:${encodeURIComponent(email.toLowerCase())}`;
+
+        try {
+            if (localStorage.getItem(credentialsKey)) {
+                showError(emailInput, "An account with this email already exists. Please log in.");
+                return;
+            }
+
+            const credential = await TaskAuth.createCredential(passwordInput.value);
+            localStorage.setItem(credentialsKey, JSON.stringify(credential));
+            localStorage.setItem(profileKey, nameInput.value.trim());
+            successMessage.textContent = "Registration successful! Redirecting to login";
+            window.setTimeout(function () {
+                window.location.href = "Loginvalidation.html";
+            }, 1200);
+        } catch (error) {
+            console.error("Unable to save registration:", error);
+            showError(emailInput, "Unable to save registration. Please try again.");
+        }
     }
 });
 

@@ -48,12 +48,12 @@ function validatePassword() {
         return false;
     }
 
-    if (!/[1-9]/.test(password)) {
-        showError(passwordInput, "Password must contain at least one number from 1 to 9 *");
+    if (!/[0-9]/.test(password)) {
+        showError(passwordInput, "Password must contain at least one number *");
         return false;
     }
 
-    if (!/[!@#$%^&*(),.?":{}|<>[\]\\/_+=~`';-]/.test(password)) {
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
         showError(passwordInput, "Password must contain at least one special character *");
         return false;
     }
@@ -82,15 +82,31 @@ passwordToggle.addEventListener("click", function () {
     passwordToggle.setAttribute("aria-pressed", String(showPassword));
 });
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const isEmailValid = validateEmail();
     const isPasswordValid = validatePassword();
 
     if (isEmailValid && isPasswordValid) {
-        sessionStorage.setItem("task-current-user-email", emailInput.value.trim());
-        window.location.href = "../day5/Dashboard.html";
+        const email = emailInput.value.trim();
+
+        try {
+            const storedCredential = localStorage.getItem(TaskAuth.credentialKey(email));
+            const credential = storedCredential ? JSON.parse(storedCredential) : null;
+            const passwordMatches = await TaskAuth.verifyPassword(passwordInput.value, credential);
+
+            if (!passwordMatches) {
+                statusMessage.textContent = "Email or password does not match a registered account.";
+                return;
+            }
+
+            sessionStorage.setItem("task-current-user-email", email);
+            window.location.href = "../day5/Dashboard.html";
+        } catch (error) {
+            console.error("Unable to verify login:", error);
+            statusMessage.textContent = "Unable to verify your login. Please try again.";
+        }
     } else {
         statusMessage.textContent = "";
     }

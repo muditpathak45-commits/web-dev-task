@@ -51,7 +51,8 @@
   } else {
     const bodyNodes = Array.from(document.body.childNodes).filter((node) => {
       if (node.nodeType === 1) {
-        return !['SCRIPT', 'HEADER', 'FOOTER'].includes(node.tagName);
+        return !['SCRIPT', 'HEADER', 'FOOTER'].includes(node.tagName) &&
+          !node.classList.contains('task-header-component');
       }
       return node.nodeType === 3 && node.textContent.trim() !== '';
     });
@@ -63,9 +64,9 @@
     mainContent.append(...bodyNodes);
     layout.append(sidebar, mainContent);
 
-    const header = document.body.querySelector(':scope > .task-nav-header');
-    if (header) {
-      header.after(layout);
+    const headerComponent = document.body.querySelector(':scope > .task-header-component');
+    if (headerComponent) {
+      headerComponent.after(layout);
     } else {
       document.body.prepend(layout);
     }
