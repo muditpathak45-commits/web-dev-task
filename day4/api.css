@@ -74,32 +74,71 @@ h1.page-title {
     background-color: #ecf7f9;
 }
 
-#userTableBody .badge.bg-success {
-    background-color: #163758 !important;
-    color: #ffffff;
-}
-
-#userTableBody .badge.bg-secondary {
-    background-color: #DC1D47 !important;
-    color: #ffffff;
-}
-
 #userTableBody td:nth-child(3),
 .table thead th:nth-child(3) {
     text-align: center;
 }
 
-#userTableBody .badge {
-    width: 6rem;
-    height: 2rem;
-    border-radius: 30px;
-    display: inline-flex;
+#userTableBody .user-status-control {
+    display: flex;
     align-items: center;
     justify-content: center;
-    font-family: "Poppins", sans-serif;
-    font-size: 0.8rem;
+    gap: 8px;
+}
+
+#userTableBody .user-status-label {
+    min-width: 62px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.78rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.4;
+}
+
+#userTableBody .user-status-label-active {
+    background: #d8f3e2;
+    color: #00843d;
+}
+
+#userTableBody .user-status-label-inactive {
+    background: #fbdcdd;
+    color: #e51c45;
+}
+
+#userTableBody .user-status-switch {
+    position: relative;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 26px;
+    padding: 0;
     border: 0;
-    box-shadow: 0 5px 12px rgba(22, 55, 88, 0.16);
+    border-radius: 999px;
+    background: #dc1d47;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#userTableBody .user-status-switch::before {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transition: transform 0.2s ease;
+}
+
+#userTableBody .user-status-switch[aria-checked="true"] {
+    background: #163758;
+}
+
+#userTableBody .user-status-switch[aria-checked="true"]::before {
+    transform: translateX(22px);
+}
+
+#userTableBody .user-status-switch:focus-visible {
+    outline: 2px solid #163758;
+    outline-offset: 2px;
 }

@@ -46,21 +46,27 @@ function renderTable() {
 
     const statusCell = document.createElement("td");
     statusCell.className = "status-column";
+    const statusControl = document.createElement("div");
+    const statusLabel = document.createElement("span");
     const statusButton = document.createElement("button");
+    const isActive = user.status === "Active";
+    statusControl.className = "user-status-control";
+    statusLabel.className = isActive
+      ? "user-status-label user-status-label-active"
+      : "user-status-label user-status-label-inactive";
+    statusLabel.textContent = user.status;
     statusButton.type = "button";
-    statusButton.className =
-      user.status === "Active"
-        ? "badge user-status-badge active-status-badge"
-        : "badge user-status-badge inactive-status-badge";
+    statusButton.className = "user-status-switch";
     statusButton.dataset.action = "status";
     statusButton.dataset.id = user.id;
-    statusButton.setAttribute("aria-pressed", String(user.status === "Active"));
+    statusButton.setAttribute("role", "switch");
+    statusButton.setAttribute("aria-checked", String(isActive));
     statusButton.setAttribute(
       "aria-label",
       `Change ${user.name}'s status from ${user.status}`,
     );
-    statusButton.textContent = user.status;
-    statusCell.appendChild(statusButton);
+    statusControl.append(statusLabel, statusButton);
+    statusCell.appendChild(statusControl);
 
     const actionCell = document.createElement("td");
     actionCell.className = "action-column";
@@ -118,12 +124,17 @@ function openEditModal(id) {
   });
   if (!user) return;
 
+  const editModal = getEl("editModal");
+  if (editModal.parentElement !== document.body) {
+    document.body.appendChild(editModal);
+  }
+
   getEl("editUserId").value = user.id;
   getEl("editName").value = user.name;
   getEl("editEmail").value = user.email;
   getEl("editStatus").value = user.status;
 
-  bootstrap.Modal.getOrCreateInstance(getEl("editModal")).show();
+  bootstrap.Modal.getOrCreateInstance(editModal).show();
 }
 
 function saveEdit() {

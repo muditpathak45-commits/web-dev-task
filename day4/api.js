@@ -167,15 +167,29 @@ function displayUsers(userList) {
         const nameCell = document.createElement("td");
         const emailCell = document.createElement("td");
         const statusCell = document.createElement("td");
-        const statusBadge = document.createElement("span");
+        const statusControl = document.createElement("div");
+        const statusLabel = document.createElement("span");
+        const statusToggle = document.createElement("button");
+        const isActive = user.status === "Active";
 
         nameCell.textContent = user.name;
         emailCell.textContent = user.email;
-        statusBadge.className = user.status === "Active"
-            ? "badge bg-success"
-            : "badge bg-secondary";
-        statusBadge.textContent = user.status;
-        statusCell.appendChild(statusBadge);
+        statusControl.className = "user-status-control";
+        statusLabel.className = isActive
+            ? "user-status-label user-status-label-active"
+            : "user-status-label user-status-label-inactive";
+        statusLabel.textContent = user.status;
+        statusToggle.type = "button";
+        statusToggle.className = "user-status-switch";
+        statusToggle.setAttribute("role", "switch");
+        statusToggle.setAttribute("aria-checked", String(isActive));
+        statusToggle.setAttribute("aria-label", `Toggle status for ${user.name}`);
+        statusToggle.addEventListener("click", function () {
+            user.status = user.status === "Active" ? "Inactive" : "Active";
+            processUsers();
+        });
+        statusControl.append(statusLabel, statusToggle);
+        statusCell.appendChild(statusControl);
 
         row.append(nameCell, emailCell, statusCell);
         userTableBody.appendChild(row);

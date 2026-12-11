@@ -23,6 +23,8 @@
       document.body.prepend(headerComponent);
     }
 
+    document.dispatchEvent(new Event('task-header-ready'));
+
     const email = sessionStorage.getItem('task-current-user-email') || '';
     const profileKey = `task-user-name:${encodeURIComponent(email.toLowerCase())}`;
     const savedName = email ? localStorage.getItem(profileKey) : '';

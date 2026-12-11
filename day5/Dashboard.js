@@ -380,7 +380,12 @@ function renderTable(filteredEmployees) {
             <td>${escapeHtml(employee.email)}</td>
             <td>${escapeHtml(employee.department)}</td>
             <td>${formatProjectSummary(employee)}</td>
-            <td class="status-column"><button type="button" class="badge status-badge status-toggle ${isActive ? 'active-badge' : 'inactive-badge'}" aria-pressed="${isActive}" aria-label="Toggle employee status" data-action="toggle-status" data-id="${employee.id}">${isActive ? 'Active' : 'Inactive'}</button></td>
+            <td class="status-column">
+                <div class="employee-status-control">
+                    <span class="status-label ${isActive ? 'status-label-active' : 'status-label-inactive'}">${isActive ? 'Active' : 'Inactive'}</span>
+                    <button type="button" class="status-switch" role="switch" aria-checked="${isActive}" aria-label="Toggle employee status" data-action="toggle-status" data-id="${employee.id}"></button>
+                </div>
+            </td>
             <td class="action-column">
                 <button type="button" class="btn btn-sm me-1 view-btn" aria-label="View" title="View" data-action="view" data-id="${employee.id}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 <button type="button" class="btn btn-sm me-1 edit-btn" aria-label="Edit" title="Edit" data-action="edit" data-id="${employee.id}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>

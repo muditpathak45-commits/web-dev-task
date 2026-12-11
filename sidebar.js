@@ -76,9 +76,16 @@
     }
   }
 
-  const toggle = sidebar.querySelector('.dashboard-toggle');
+  let toggle = document.querySelector('.task-header-component .dashboard-toggle');
   if (!toggle) {
-    throw new Error('sidebar.html must contain a .dashboard-toggle button');
+    await new Promise((resolve) => {
+      document.addEventListener('task-header-ready', resolve, { once: true });
+    });
+    toggle = document.querySelector('.task-header-component .dashboard-toggle');
+  }
+
+  if (!toggle) {
+    throw new Error('header.html must contain a .dashboard-toggle button');
   }
 
   const mobileQuery = window.matchMedia('(max-width: 760px)');
@@ -92,7 +99,11 @@
     setSidebarExpanded(toggle.getAttribute('aria-expanded') !== 'true');
   });
   document.addEventListener('click', (event) => {
-    if (mobileQuery.matches && !sidebar.contains(event.target)) {
+    if (
+      mobileQuery.matches &&
+      !sidebar.contains(event.target) &&
+      !toggle.contains(event.target)
+    ) {
       setSidebarExpanded(false);
     }
   });
