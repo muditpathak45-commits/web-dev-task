@@ -7,17 +7,21 @@ body.sidebar-page {
   display: flex;
   flex-direction: column;
   margin: 0;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .dashboard-layout {
   --sidebar-width: max-content;
-  position: relative;
+  position: fixed;
+  inset: var(--task-header-height, 74px) 0 var(--task-footer-height, 68px);
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  flex: 1 0 auto;
   width: 100%;
-  min-height: calc(100vh - 148px);
+  min-height: 0;
+  overflow: hidden;
   transition: grid-template-columns 0.25s ease;
 }
 
@@ -28,6 +32,7 @@ body.sidebar-page {
 .dashboard-sidebar {
   grid-column: 1;
   grid-row: 1;
+  min-height: 0;
   padding: 16px 12px 16px;
   background: var(--sidebar-navy);
   font-family: "Poppins", sans-serif;
@@ -164,6 +169,10 @@ body.sidebar-page {
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   padding: 28px 24px;
 }
 
@@ -172,8 +181,8 @@ body.sidebar-page {
 }
 
 @media (max-width: 760px) {
-  .dashboard-layout {
-    min-height: calc(100vh - 132px);
+  :root {
+    --task-header-height: 76px;
   }
 
   .dashboard-layout,
@@ -188,7 +197,6 @@ body.sidebar-page {
   .dashboard-sidebar:not(.is-collapsed) {
     position: relative;
     width: auto;
-    overflow-y: auto;
   }
 
   .dashboard-toggle {
