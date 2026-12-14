@@ -408,27 +408,14 @@ function renderDashboard() {
     renderPagination(filteredEmployees);
 }
 
-async function toggleEmployeeStatus(employeeId, button) {
+function toggleEmployeeStatus(employeeId) {
     const employee = employees.find(function (item) {
         return item.id === employeeId;
     });
     if (!employee) return;
 
-    button.disabled = true;
-    const nextStatus = employee.status === 'Active' ? 'Inactive' : 'Active';
-
-    try {
-        const updated = await updateEmployee(employeeId, { status: nextStatus });
-        const index = employees.findIndex(function (item) {
-            return item.id === employeeId;
-        });
-        if (index !== -1) employees[index] = updated;
-        renderDashboard();
-    } catch (error) {
-        console.error(error);
-        button.disabled = false;
-        showAlert('Unable to update employee status. Please try again.', 'error', false);
-    }
+    employee.status = normalizeValue(employee.status) === 'active' ? 'Inactive' : 'Active';
+    renderDashboard();
 }
 
 function openModal(modalId) {
@@ -752,7 +739,7 @@ function bindEvents() {
             const employeeId = Number(actionTarget.getAttribute('data-id'));
 
             if (action === 'toggle-status') {
-                toggleEmployeeStatus(employeeId, actionTarget);
+                toggleEmployeeStatus(employeeId);
                 return;
             }
             if (action === 'view') showEmployeeDetails(employeeId);
