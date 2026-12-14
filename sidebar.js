@@ -22,8 +22,9 @@
   const sidebarTemplate = document.createElement('template');
   sidebarTemplate.innerHTML = await sidebarResponse.text();
   const sidebar = sidebarTemplate.content.querySelector('.dashboard-sidebar');
-  if (!sidebar) {
-    throw new Error('sidebar.html must contain a .dashboard-sidebar element');
+  const logoutModal = sidebarTemplate.content.querySelector('[data-logout-modal]');
+  if (!sidebar || !logoutModal) {
+    throw new Error('sidebar.html must contain the sidebar and logout confirmation modal');
   }
 
   const sidebarLinks = Array.from(sidebar.querySelectorAll('a[data-page]'));
@@ -43,6 +44,8 @@
   if (!currentLink) {
     throw new Error(`No sidebar link matches the current page: ${currentUrl.pathname}`);
   }
+
+  document.body.append(logoutModal);
 
   let layout = document.querySelector('.dashboard-layout');
   let mainContent;
@@ -87,6 +90,38 @@
   if (!toggle) {
     throw new Error('header.html must contain a .dashboard-toggle button');
   }
+
+  const logoutTrigger = sidebar.querySelector('[data-logout-trigger]');
+  const logoutCancel = logoutModal.querySelector('[data-logout-cancel]');
+  const logoutConfirm = logoutModal.querySelector('[data-logout-confirm]');
+  if (!logoutTrigger || !logoutCancel || !logoutConfirm) {
+    throw new Error('sidebar.html is missing logout confirmation controls');
+  }
+
+  const closeLogoutModal = () => {
+    logoutModal.hidden = true;
+    logoutTrigger.focus();
+  };
+
+  logoutTrigger.addEventListener('click', () => {
+    logoutModal.hidden = false;
+    logoutCancel.focus();
+  });
+  logoutCancel.addEventListener('click', closeLogoutModal);
+  logoutModal.addEventListener('click', (event) => {
+    if (event.target === logoutModal) {
+      closeLogoutModal();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !logoutModal.hidden) {
+      closeLogoutModal();
+    }
+  });
+  logoutConfirm.addEventListener('click', () => {
+    sessionStorage.removeItem('task-current-user-email');
+    window.location.assign(buildUrl('day2/Loginvalidation.html'));
+  });
 
   const mobileQuery = window.matchMedia('(max-width: 760px)');
   const setSidebarExpanded = (isExpanded) => {

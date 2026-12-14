@@ -26,7 +26,7 @@ body.sidebar-page {
 }
 
 .dashboard-layout.sidebar-collapsed {
-  --sidebar-width: 80px;
+  --sidebar-width: 70px;
 }
 
 .dashboard-sidebar {
@@ -55,7 +55,8 @@ body.sidebar-page {
   gap: 2px;
 }
 
-.dashboard-sidebar a {
+.dashboard-sidebar a,
+.dashboard-sidebar button {
   display: flex;
   justify-self: stretch;
   align-items: center;
@@ -75,6 +76,14 @@ body.sidebar-page {
   transition: background 0.2s ease;
 }
 
+.dashboard-sidebar button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .dashboard-sidebar .nav-text {
   flex: 0 1 auto;
   min-width: 0;
@@ -84,12 +93,15 @@ body.sidebar-page {
 
 .dashboard-sidebar a:hover,
 .dashboard-sidebar a:focus-visible,
+.dashboard-sidebar button:hover,
+.dashboard-sidebar button:focus-visible,
 .dashboard-sidebar a[aria-current="page"] {
   background: var(--sidebar-accent);
   color: #fff;
 }
 
-.dashboard-sidebar a::before {
+.dashboard-sidebar a::before,
+.dashboard-sidebar button::before {
   content: "";
   flex: 0 0 22px;
   width: 22px;
@@ -115,6 +127,99 @@ body.sidebar-page {
 .nav-grid::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1'/%3E%3C/svg%3E");
 }
+.nav-logout::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpolyline points='16 17 21 12 16 7'/%3E%3Cline x1='21' y1='12' x2='9' y2='12'/%3E%3C/svg%3E");
+}
+
+.sidebar-logout-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 28, 42, 0.55);
+}
+
+.sidebar-logout-backdrop[hidden] {
+  display: none;
+}
+
+.sidebar-logout-modal {
+  width: min(100%, 420px);
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+  color: #163758;
+}
+
+.sidebar-logout-modal h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.sidebar-logout-modal p {
+  margin: 0;
+  color: #dc1d47;
+}
+
+.sidebar-cancel-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 24px;
+} 
+
+.sidebar-cancel-actions button{
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #dc1d47;
+  border-radius: 6px;
+  background: #fff;
+  color: #Dc1d47;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sidebar-cancel-actions button{
+   border-color: #dc1d47;
+  background: #dc1d47;
+  color: #fff;
+}
+
+.sidebar-cancel-actions button:focus-visible {
+  outline: 2px solid #163758;
+  outline-offset: 3px;
+}
+
+.sidebar-logout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.sidebar-logout-actions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #163758;
+  border-radius: 6px;
+  background: #fff;
+  color: #163758;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sidebar-logout-actions button[data-logout-confirm] {
+  border-color: #163758;
+  background: #163758;
+  color: #fff;
+}
+
+.sidebar-logout-actions button:focus-visible {
+  outline: 2px solid #163758;
+  outline-offset: 3px;
+}
 
 .dashboard-sidebar.is-collapsed h2,
 .dashboard-sidebar.is-collapsed .nav-text {
@@ -125,7 +230,8 @@ body.sidebar-page {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.dashboard-sidebar.is-collapsed a {
+.dashboard-sidebar.is-collapsed a,
+.dashboard-sidebar.is-collapsed button {
   justify-self: stretch;
   justify-content: center;
   width: 100%;

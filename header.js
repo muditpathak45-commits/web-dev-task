@@ -8,7 +8,7 @@
 
     let headerComponent = document.querySelector('.task-header-component');
     if (!headerComponent) {
-      const response = await fetch(headerUrl);
+      const response = await fetch(headerUrl, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`Unable to load shared header: ${response.status}`);
       }
@@ -51,61 +51,13 @@
     const nameElement = headerComponent.querySelector('[data-user-name]');
     const emailElement = headerComponent.querySelector('[data-user-email]');
     const initialsElement = headerComponent.querySelector('[data-user-initials]');
-    const modalNameElement = headerComponent.querySelector('[data-modal-user-name]');
-    const modalEmailElement = headerComponent.querySelector('[data-modal-user-email]');
-    const profileTrigger = headerComponent.querySelector('[data-profile-trigger]');
-    const accountModal = headerComponent.querySelector('[data-account-modal]');
-    const closeButtons = headerComponent.querySelectorAll('[data-modal-close]');
-    const logoutButton = headerComponent.querySelector('[data-logout]');
-    if (
-      !nameElement ||
-      !emailElement ||
-      !initialsElement ||
-      !modalNameElement ||
-      !modalEmailElement ||
-      !profileTrigger ||
-      !accountModal ||
-      !logoutButton
-    ) {
+    if (!nameElement || !emailElement || !initialsElement) {
       throw new Error('header.html is missing user profile placeholders');
     }
 
     nameElement.textContent = displayName;
     emailElement.textContent = email ? 'JEEBLY LLC (HQ)' : 'Not signed in';
     initialsElement.textContent = initials || 'GU';
-    modalNameElement.textContent = displayName;
-    modalEmailElement.textContent = email || 'Not signed in';
-
-    const closeModal = () => {
-      accountModal.hidden = true;
-      profileTrigger.focus();
-    };
-
-    profileTrigger.addEventListener('click', () => {
-      accountModal.hidden = false;
-      accountModal.querySelector('[data-modal-close]').focus();
-    });
-
-    closeButtons.forEach((button) => {
-      button.addEventListener('click', closeModal);
-    });
-
-    accountModal.addEventListener('click', (event) => {
-      if (event.target === accountModal) {
-        closeModal();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !accountModal.hidden) {
-        closeModal();
-      }
-    });
-
-    logoutButton.addEventListener('click', () => {
-      sessionStorage.removeItem('task-current-user-email');
-      window.location.assign(new URL('day2/Loginvalidation.html', headerUrl));
-    });
 
     window.__taskHeaderLoaded = true;
   })();

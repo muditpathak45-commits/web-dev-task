@@ -1,7 +1,7 @@
 <aside class="dashboard-sidebar" aria-label="Task navigation">
   <h2>MENU</h2>
   <nav aria-label="Task pages">
-    <a class="nav-home" data-page="index.html" title="Tasks">
+    <a class="nav-home" data-page="index.html" title="Home">
       <span class="nav-text">HOME</span>
     </a>
     <a class="nav-grid" data-page="day5/Dashboard.html" title="Employee Dashboard">
@@ -13,6 +13,21 @@
     <a class="nav-users" data-page="day3/User.html" title="User Management">
       <span class="nav-text">USER MANAGEMENT</span>
     </a>
+    <button class="nav-logout" type="button" data-logout-trigger title="Logout">
+      <span class="nav-text">LOGOUT</span>
+    </button>
   </nav>
 </aside>
- 
+
+<div class="sidebar-logout-backdrop" data-logout-modal hidden>
+  <section class="sidebar-logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title" aria-describedby="logout-description">
+    <h2 id="logout-title">Log out?</h2>
+    <p id="logout-description">Are you sure you want to log out?</p>
+    <div class="sidebar-cancel-actions">
+      <button type="button" data-logout-cancel>Cancel</button>
+    </div>
+    <div class="sidebar-logout-actions">
+      <button type="button" data-logout-confirm>Log out</button>
+    </div>
+  </section>
+</div>
