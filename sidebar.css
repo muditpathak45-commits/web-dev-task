@@ -16,7 +16,7 @@ body.sidebar-page {
 .dashboard-layout {
   --sidebar-width: max-content;
   position: fixed;
-  inset: var(--task-header-height, 74px) 0 var(--task-footer-height, 68px);
+  inset: var(--task-header-height, 74px) 0 var(--task-footer-height, 50px);
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   width: 100%;

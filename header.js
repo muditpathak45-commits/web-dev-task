@@ -25,6 +25,12 @@
 
     document.dispatchEvent(new Event('task-header-ready'));
 
+    const day5Link = headerComponent.querySelector('[data-day5-link]');
+    if (!day5Link) {
+      throw new Error('header.html is missing the Day 5 logo link');
+    }
+    day5Link.href = new URL('day5/Dashboard.html', headerUrl).href;
+
     const email = sessionStorage.getItem('task-current-user-email') || '';
     const profileKey = `task-user-name:${encodeURIComponent(email.toLowerCase())}`;
     const savedName = email ? localStorage.getItem(profileKey) : '';
