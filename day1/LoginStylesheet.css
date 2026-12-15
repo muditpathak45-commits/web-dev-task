@@ -9,6 +9,7 @@
 
 body {
     font-family: "Poppins", sans-serif;
+    background: #f2f0ef;
     min-height: 100vh;
     min-height: 100svh;
 }
@@ -85,7 +86,7 @@ h6 {
     min-height: 100vh;
     min-height: 100svh;
 
-    background-color: #f3f4f7;
+    background-color: #f2f0ef;
 
     display: flex;
     justify-content: center;
