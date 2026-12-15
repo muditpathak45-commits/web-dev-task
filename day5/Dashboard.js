@@ -447,9 +447,14 @@ async function showEmployeeDetails(employeeId) {
 
     if (!employee) return;
 
-    
+    const employeeStatus = String(employee.status || '').trim();
+    const normalizedStatus = normalizeValue(employeeStatus);
+    const statusBadgeClass = normalizedStatus === 'active'
+        ? 'text-bg-success'
+        : normalizedStatus === 'inactive'
+            ? 'text-bg-danger'
+            : 'text-bg-secondary';
 
-    
 elements.detailModalBody.innerHTML = `
     <div class="row g-3">
         <div class="col-md-6">
@@ -472,8 +477,8 @@ elements.detailModalBody.innerHTML = `
         <div class="col-md-6">
             <strong>Status:</strong>
             <div>
-                <span class="badge ${employee.status === 'Active' ? 'active-badge' : 'inactive-badge'}">
-                    ${escapeHtml(employee.status)}
+                <span class="badge ${statusBadgeClass}">
+                    ${escapeHtml(employeeStatus || 'N/A')}
                 </span>
             </div>
         </div>
