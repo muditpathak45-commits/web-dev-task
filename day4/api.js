@@ -176,8 +176,7 @@ function displayUsers(userList) {
         emailCell.textContent = user.email;
         statusControl.className = "user-status-control";
         statusLabel.className = isActive
-            ? "user-status-label user-status-label-active"
-            : "user-status-label user-status-label-inactive";
+           
         statusLabel.textContent = user.status;
         statusToggle.type = "button";
         statusToggle.className = "user-status-switch";
@@ -188,7 +187,7 @@ function displayUsers(userList) {
             user.status = user.status === "Active" ? "Inactive" : "Active";
             processUsers();
         });
-        statusControl.append(statusLabel, statusToggle);
+        statusControl.append(statusToggle);
         statusCell.appendChild(statusControl);
 
         row.append(nameCell, emailCell, statusCell);

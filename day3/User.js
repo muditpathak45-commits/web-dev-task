@@ -52,8 +52,7 @@ function renderTable() {
     const isActive = user.status === "Active";
     statusControl.className = "user-status-control";
     statusLabel.className = isActive
-      ? "user-status-label user-status-label-active"
-      : "user-status-label user-status-label-inactive";
+      
     statusLabel.textContent = user.status;
     statusButton.type = "button";
     statusButton.className = "user-status-switch";
@@ -65,7 +64,7 @@ function renderTable() {
       "aria-label",
       `Change ${user.name}'s status from ${user.status}`,
     );
-    statusControl.append(statusLabel, statusButton);
+    statusControl.appendChild(statusButton);
     statusCell.appendChild(statusControl);
 
     const actionCell = document.createElement("td");

@@ -21,7 +21,6 @@ const elements = {
     searchInput: document.getElementById('searchInput'),
     departmentFilter: document.getElementById('departmentFilter'),
     statusFilter: document.getElementById('statusFilter'),
-    projectStatusFilter: document.getElementById('projectStatusFilter'),
     sortFilter: document.getElementById('sortFilter'),
     employeeTableBody: document.getElementById('employeeTableBody'),
     pagination: document.getElementById('pagination'),
@@ -253,7 +252,6 @@ function getFilteredEmployees() {
     const searchValue = normalizeValue(elements.searchInput.value);
     const departmentValue = elements.departmentFilter.value;
     const statusValue = elements.statusFilter.value;
-    const projectStatusValue = elements.projectStatusFilter.value;
     const sortValue = elements.sortFilter.value;
 
     const filtered = employees.filter(function (employee) {
@@ -263,9 +261,8 @@ function getFilteredEmployees() {
 
         const matchDepartment = departmentValue === 'All' || normalizeValue(employee.department) === normalizeValue(departmentValue);
         const matchStatus = statusValue === 'All' || normalizeValue(employee.status) === normalizeValue(statusValue);
-        const matchProjectStatus = getProjectStatusMatches(employee, projectStatusValue);
 
-        return matchSearch && matchDepartment && matchStatus && matchProjectStatus;
+        return matchSearch && matchDepartment && matchStatus;
     });
 
     return filtered.sort(function (a, b) {
@@ -379,10 +376,9 @@ function renderTable(filteredEmployees) {
             <td><strong>${escapeHtml(employee.name)}</strong></td>
             <td>${escapeHtml(employee.email)}</td>
             <td>${escapeHtml(employee.department)}</td>
-            <td>${formatProjectSummary(employee)}</td>
             <td class="status-column">
                 <div class="employee-status-control">
-                    <span class="status-label ${isActive ? 'status-label-active' : 'status-label-inactive'}">${isActive ? 'Active' : 'Inactive'}</span>
+                    
                     <button type="button" class="status-switch" role="switch" aria-checked="${isActive}" aria-label="Toggle employee status" data-action="toggle-status" data-id="${employee.id}"></button>
                 </div>
             </td>
@@ -451,33 +447,46 @@ async function showEmployeeDetails(employeeId) {
 
     if (!employee) return;
 
-    const projectRows = employee.projects && employee.projects.length
-        ? employee.projects.map(function (project) {
-            return `
-                <div class="project-row d-flex justify-content-between align-items-center py-2 border-bottom">
-                    <span>${escapeHtml(project.name)}</span>
-                    <span class="badge ${projectBadgeClass(project.status)}">${escapeHtml(project.status)}</span>
-                </div>
-            `;
-        }).join('')
-        : '<p class="text-muted mb-0">No projects assigned.</p>';
+    
 
-    elements.detailModalBody.innerHTML = `
-        <div class="row g-3">
-            <div class="col-md-6"><strong>Name:</strong><div>${escapeHtml(employee.name)}</div></div>
-            <div class="col-md-6"><strong>Email:</strong><div>${escapeHtml(employee.email)}</div></div>
-            <div class="col-md-6"><strong>Department:</strong><div>${escapeHtml(employee.department)}</div></div>
-            <div class="col-md-6"><strong>Joining Date:</strong><div>${formatDisplayDate(employee.joiningDate)}</div></div>
-            <div class="col-md-6"><strong>Status:</strong><div><span class="badge ${employee.status === 'Active' ? 'active-badge' : 'inactive-badge'}">${escapeHtml(employee.status)}</span></div></div>
-            <div class="col-md-6"><strong>Mobile:</strong><div>${escapeHtml(employee.mobile)}</div></div>
+    
+elements.detailModalBody.innerHTML = `
+    <div class="row g-3">
+        <div class="col-md-6">
+            <strong>Name:</strong>
+            <div>${escapeHtml(employee.name)}</div>
         </div>
-        <div class="mt-4">
-            <h6 class="mb-3">Projects</h6>
-            ${projectRows}
-        </div>
-    `;
 
-    openModal('detailModal');
+        <div class="col-md-6">
+            <strong>Email:</strong>
+            <div>${escapeHtml(employee.email)}</div>
+        </div>
+
+        <div class="col-md-6">
+            <strong>Department:</strong>
+            <div>${escapeHtml(employee.department)}</div>
+        </div>
+
+        
+
+        <div class="col-md-6">
+            <strong>Status:</strong>
+            <div>
+                <span class="badge ${employee.status === 'Active' ? 'active-badge' : 'inactive-badge'}">
+                    ${escapeHtml(employee.status)}
+                </span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <strong>Mobile:</strong>
+            <div>${escapeHtml(employee.mobile)}</div>
+        </div>
+    </div>
+`;
+
+openModal('detailModal');
+
 }
 
 function resetEmployeeForm() {
@@ -690,7 +699,7 @@ async function loadEmployees() {
 }
 
 function bindEvents() {
-    [elements.departmentFilter, elements.statusFilter, elements.projectStatusFilter, elements.sortFilter].forEach(function (select) {
+    [elements.departmentFilter, elements.statusFilter, elements.sortFilter].forEach(function (select) {
         select.addEventListener('change', function () {
             state.currentPage = 1;
             renderDashboard();
@@ -757,7 +766,6 @@ function bindEvents() {
 function initializeDefaults() {
     elements.departmentFilter.value = 'All';
     elements.statusFilter.value = 'All';
-    elements.projectStatusFilter.value = 'All';
     elements.sortFilter.value = 'nameAsc';
 }
 

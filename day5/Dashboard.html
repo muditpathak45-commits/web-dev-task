@@ -46,20 +46,14 @@
                 </div>
             </div>
 
-            <div class="toolbar card-panel mb-4">
+            
+
+            <div class="card-panel mb-4 p-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-lg-3 col-md-7">
                         <label for="searchInput" class="form-label">Search Employee</label>
                         <input type="text" id="searchInput" class="form-control" placeholder="Search by name or email" />
                     </div>
-                    <div class="col-lg-9 col-md-5 text-md-end">
-                        <button id="addEmployeeBtn" type="button" class="btn add-btn">+ Add Employee</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-panel mb-4 p-3">
-                <div class="row g-3 align-items-end">
                     <div class="col-lg-3 col-md-6">
                         <label for="departmentFilter" class="form-label">Department</label>
                         <select id="departmentFilter" class="form-select">
@@ -81,31 +75,24 @@
                         </select>
                     </div>
 
-                    <div class="col-lg-3 col-md-6">
-                        <label for="projectStatusFilter" class="form-label">Project Status</label>
-                        <select id="projectStatusFilter" class="form-select">
-                            <option value="All">All</option>
-                            <option value="Active">Active</option>
-                            <option value="Completed">Completed</option>
-                            <option value="In Progress">In Progress</option>
-                        </select>
-                    </div>
+                    
 
                     <div class="col-lg-3 col-md-6">
                         <label for="sortFilter" class="form-label">Sort By</label>
                         <select id="sortFilter" class="form-select">
                             <option value="nameAsc">Employee Name ↑</option>
                             <option value="nameDesc">Employee Name ↓</option>
-                            <option value="projectsAsc">Number of Projects ↑</option>
-                            <option value="projectsDesc">Number of Projects ↓</option>
-                            <option value="joiningAsc">Joining Date ↑</option>
-                            <option value="joiningDesc">Joining Date ↓</option>
-                            <option value="statusAsc">Status ↑</option>
-                            <option value="statusDesc">Status ↓</option>
+                            
+                            
                         </select>
                     </div>
                 </div>
-                <div class="page-size-label text-end mt-3">10 Employees Per Page</div>
+                
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+                    <button id="addEmployeeBtn" type="button" class="btn add-btn">+ Add Employee</button>
+                    <div class="page-size-label text-end m-0">10 Employees Per Page</div>
+                </div>
+
             </div>
 
             <div id="alertBox" class="alert d-none" role="alert"></div>
@@ -118,8 +105,7 @@
                                 <th>Employee</th>
                                 <th>Email</th>
                                 <th>Department</th>
-                                <th>Projects</th>
-                                <th class="status-column">Status</th>
+                                <th>Status <br> Active/Inactive</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
