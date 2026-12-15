@@ -1,5 +1,5 @@
 const API_URLS = [
-    "https://dummyjson.com/users?limit=50&select=id,firstName,lastName,email",
+    "https://dummyjson.com/users?limit=50",
     "https://jsonplaceholder.typicode.com/users"
 ];
 
