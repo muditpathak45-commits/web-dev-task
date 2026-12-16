@@ -533,7 +533,7 @@ function getEmployeeFormValues() {
 function validateEmployeeForm(values) {
     const errors = {};
 
-    if (values.name.length < 3 || !/^\p{L}+(?: \p{L}+)*$/u.test(values.name)) {
+    if (!values.name || values.name.length < 3 || !/^\p{L}+(?: \p{L}+)*$/u.test(values.name)) {
         errors.name = 'Enter at least 3 letters. Use only letters and single spaces.';
     }
 
@@ -582,6 +582,12 @@ async function handleEmployeeSubmit(event) {
     renderEmployeeFieldErrors(errors);
 
     if (Object.keys(errors).length) {
+        elements.formError.textContent = 'Please complete all required fields correctly.';
+        elements.formError.classList.remove('d-none');
+        const firstInvalidField = Object.keys(employeeFormFields).find(function (fieldName) {
+            return Boolean(errors[fieldName]);
+        });
+        if (firstInvalidField) employeeFormFields[firstInvalidField].input.focus();
         return;
     }
 
@@ -716,22 +722,21 @@ function bindEvents() {
         elements.formError.textContent = '';
 
         if (state.employeeFormSubmitted) {
-            renderEmployeeFieldErrors(validateEmployeeForm(getEmployeeFormValues()));
+            const errors = validateEmployeeForm(getEmployeeFormValues());
+            renderEmployeeFieldErrors(errors);
+            if (Object.keys(errors).length) {
+                elements.formError.textContent = 'Please complete all required fields correctly.';
+                elements.formError.classList.remove('d-none');
+            } else {
+                elements.formError.classList.add('d-none');
+                elements.formError.textContent = '';
+            }
         }
     };
     elements.employeeForm.addEventListener('input', revalidateEmployeeForm);
     elements.employeeForm.addEventListener('change', revalidateEmployeeForm);
     elements.resetEmployeeFormBtn.addEventListener('click', function () {
-        if (state.editingId !== null) {
-            populateFormForEdit(state.editingId);
-            return;
-        }
-
-        elements.employeeForm.reset();
-        state.employeeFormSubmitted = false;
-        elements.formError.classList.add('d-none');
-        elements.formError.textContent = '';
-        renderEmployeeFieldErrors({});
+        resetEmployeeForm();
     });
     elements.confirmDeleteBtn.addEventListener('click', handleDeleteConfirmation);
 
