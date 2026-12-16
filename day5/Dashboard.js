@@ -21,6 +21,7 @@ const elements = {
     searchInput: document.getElementById('searchInput'),
     departmentFilter: document.getElementById('departmentFilter'),
     statusFilter: document.getElementById('statusFilter'),
+    projectStatusFilter: document.getElementById('projectStatusFilter'),
     sortFilter: document.getElementById('sortFilter'),
     employeeTableBody: document.getElementById('employeeTableBody'),
     pagination: document.getElementById('pagination'),
@@ -98,20 +99,23 @@ function formatProjectSummary(employee) {
 }
 
 function projectBadgeClass(status) {
-    if (status === 'Active') return 'active-badge';
-    if (status === 'In Progress') return 'bg-warning text-dark';
-    return 'bg-secondary';
+    const normalizedStatus = normalizeValue(status);
+    if (normalizedStatus === 'active') return 'text-bg-success';
+    if (normalizedStatus === 'in progress') return 'text-bg-warning';
+    return 'text-bg-secondary';
 }
 
-function getProjectStatusMatches(employee, projectStatus) {
-    if (projectStatus === 'All') return true;
+function getProjectFilterMatches(employee, projectFilterValue) {
+    if (projectFilterValue === 'All') return true;
 
-    if (!Array.isArray(employee.projects) || !employee.projects.length) {
-        return false;
+    const projects = Array.isArray(employee.projects) ? employee.projects : [];
+    const selectedCount = Number(projectFilterValue);
+    if (projectFilterValue !== '' && Number.isInteger(selectedCount)) {
+        return projects.length === selectedCount;
     }
 
-    return employee.projects.some(function (project) {
-        return normalizeValue(project.status) === normalizeValue(projectStatus);
+    return projects.some(function (project) {
+        return normalizeValue(project && project.status) === normalizeValue(projectFilterValue);
     });
 }
 
@@ -252,6 +256,7 @@ function getFilteredEmployees() {
     const searchValue = normalizeValue(elements.searchInput.value);
     const departmentValue = elements.departmentFilter.value;
     const statusValue = elements.statusFilter.value;
+    const projectFilterValue = elements.projectStatusFilter.value;
     const sortValue = elements.sortFilter.value;
 
     const filtered = employees.filter(function (employee) {
@@ -261,8 +266,9 @@ function getFilteredEmployees() {
 
         const matchDepartment = departmentValue === 'All' || normalizeValue(employee.department) === normalizeValue(departmentValue);
         const matchStatus = statusValue === 'All' || normalizeValue(employee.status) === normalizeValue(statusValue);
+        const matchProjectFilter = getProjectFilterMatches(employee, projectFilterValue);
 
-        return matchSearch && matchDepartment && matchStatus;
+        return matchSearch && matchDepartment && matchStatus && matchProjectFilter;
     });
 
     return filtered.sort(function (a, b) {
@@ -376,6 +382,7 @@ function renderTable(filteredEmployees) {
             <td><strong>${escapeHtml(employee.name)}</strong></td>
             <td>${escapeHtml(employee.email)}</td>
             <td>${escapeHtml(employee.department)}</td>
+            <td class="project-status-column">${formatProjectSummary(employee)}</td>
             <td class="status-column">
                 <div class="employee-status-control">
                     
@@ -447,13 +454,20 @@ async function showEmployeeDetails(employeeId) {
 
     if (!employee) return;
 
-    const employeeStatus = String(employee.status || '').trim();
-    const normalizedStatus = normalizeValue(employeeStatus);
-    const statusBadgeClass = normalizedStatus === 'active'
+    const employeeStatus = String(employee.status || '').trim() || 'Unknown';
+    const employeeStatusClass = normalizeValue(employeeStatus) === 'active'
         ? 'text-bg-success'
-        : normalizedStatus === 'inactive'
+        : normalizeValue(employeeStatus) === 'inactive'
             ? 'text-bg-danger'
             : 'text-bg-secondary';
+    const projects = Array.isArray(employee.projects) ? employee.projects : [];
+    const projectsMarkup = projects.length
+        ? '<ul class="project-details-list">' + projects.map(function (project) {
+            const projectStatus = String(project.status || 'Unknown').trim();
+            return '<li><span>' + escapeHtml(project.name || 'Project') + '</span><span class="badge '
+                + projectBadgeClass(projectStatus) + '">' + escapeHtml(projectStatus) + '</span></li>';
+        }).join('') + '</ul>'
+        : '<span class="text-muted">No projects</span>';
 
 elements.detailModalBody.innerHTML = `
     <div class="row g-3">
@@ -472,13 +486,11 @@ elements.detailModalBody.innerHTML = `
             <div>${escapeHtml(employee.department)}</div>
         </div>
 
-        
-
         <div class="col-md-6">
             <strong>Status:</strong>
             <div>
-                <span class="badge ${statusBadgeClass}">
-                    ${escapeHtml(employeeStatus || 'N/A')}
+                <span class="badge ${employeeStatusClass}">
+                    ${escapeHtml(employeeStatus)}
                 </span>
             </div>
         </div>
@@ -486,6 +498,11 @@ elements.detailModalBody.innerHTML = `
         <div class="col-md-6">
             <strong>Mobile:</strong>
             <div>${escapeHtml(employee.mobile)}</div>
+        </div>
+
+        <div class="col-12">
+            <strong>Projects (${projects.length}):</strong>
+            <div class="mt-2">${projectsMarkup}</div>
         </div>
     </div>
 `;
@@ -704,7 +721,7 @@ async function loadEmployees() {
 }
 
 function bindEvents() {
-    [elements.departmentFilter, elements.statusFilter, elements.sortFilter].forEach(function (select) {
+    [elements.departmentFilter, elements.statusFilter, elements.projectStatusFilter, elements.sortFilter].forEach(function (select) {
         select.addEventListener('change', function () {
             state.currentPage = 1;
             renderDashboard();
@@ -771,6 +788,7 @@ function bindEvents() {
 function initializeDefaults() {
     elements.departmentFilter.value = 'All';
     elements.statusFilter.value = 'All';
+    elements.projectStatusFilter.value = 'All';
     elements.sortFilter.value = 'nameAsc';
 }
 
