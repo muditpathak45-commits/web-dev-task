@@ -32,9 +32,7 @@ const elements = {
     resetEmployeeFormBtn: document.getElementById('resetEmployeeFormBtn'),
     employeeNameError: document.getElementById('employeeNameError'),
     employeeEmailError: document.getElementById('employeeEmailError'),
-    employeeMobileError: document.getElementById('employeeMobileError'),
     employeeDepartmentError: document.getElementById('employeeDepartmentError'),
-    employeeJoiningDateError: document.getElementById('employeeJoiningDateError'),
     employeeStatusError: document.getElementById('employeeStatusError'),
     employeeFormTitle: document.getElementById('employeeFormTitle'),
     formError: document.getElementById('formError'),
@@ -42,34 +40,16 @@ const elements = {
     confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
     employeeName: document.getElementById('employeeName'),
     employeeEmail: document.getElementById('employeeEmail'),
-    employeeMobile: document.getElementById('employeeMobile'),
     employeeDepartment: document.getElementById('employeeDepartment'),
-    employeeJoiningDate: document.getElementById('employeeJoiningDate'),
     employeeStatus: document.getElementById('employeeStatus'),
 };
 
 const employeeFormFields = {
     name: { input: elements.employeeName, error: elements.employeeNameError },
     email: { input: elements.employeeEmail, error: elements.employeeEmailError },
-    mobile: { input: elements.employeeMobile, error: elements.employeeMobileError },
     department: { input: elements.employeeDepartment, error: elements.employeeDepartmentError },
-    joiningDate: { input: elements.employeeJoiningDate, error: elements.employeeJoiningDateError },
     status: { input: elements.employeeStatus, error: elements.employeeStatusError },
 };
-
-const today = new Date();
-const nextMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
-const lastDayOfNextMonth = new Date(
-    nextMonth.getFullYear(),
-    nextMonth.getMonth() + 1,
-    0
-).getDate();
-nextMonth.setDate(Math.min(today.getDate(), lastDayOfNextMonth));
-elements.employeeJoiningDate.max = [
-    nextMonth.getFullYear(),
-    String(nextMonth.getMonth() + 1).padStart(2, '0'),
-    String(nextMonth.getDate()).padStart(2, '0')
-].join('-');
 
 function normalizeValue(value) {
     return String(value || '').trim().toLowerCase();
@@ -533,9 +513,7 @@ function populateFormForEdit(employeeId) {
     elements.employeeFormTitle.textContent = 'Edit Employee';
     elements.employeeName.value = employee.name;
     elements.employeeEmail.value = employee.email;
-    elements.employeeMobile.value = String(employee.mobile || '').replace(/\D/g, '').slice(-10);
     elements.employeeDepartment.value = employee.department;
-    elements.employeeJoiningDate.value = employee.joiningDate;
     elements.employeeStatus.value = employee.status;
     elements.formError.classList.add('d-none');
     elements.formError.textContent = '';
@@ -547,9 +525,7 @@ function getEmployeeFormValues() {
     return {
         name: elements.employeeName.value.trim(),
         email: elements.employeeEmail.value.trim(),
-        mobile: elements.employeeMobile.value.trim(),
         department: elements.employeeDepartment.value,
-        joiningDate: elements.employeeJoiningDate.value,
         status: elements.employeeStatus.value
     };
 }
@@ -570,18 +546,8 @@ function validateEmployeeForm(values) {
         if (emailTaken) errors.email = 'This email is already used by another employee.';
     }
 
-    if (!/^[0-9]{10}$/.test(values.mobile)) {
-        errors.mobile = 'Enter a 10-digit mobile number.';
-    }
-
     if (!values.department) {
         errors.department = 'Select a department.';
-    }
-
-    if (!values.joiningDate || Number.isNaN(new Date(values.joiningDate).getTime())) {
-        errors.joiningDate = 'Enter joining date.';
-    } else if (values.joiningDate > elements.employeeJoiningDate.max) {
-        errors.joiningDate = 'Joining date cannot be more than one month in the future.';
     }
 
     if (!values.status) {
@@ -619,9 +585,15 @@ async function handleEmployeeSubmit(event) {
         return;
     }
 
+    const existingEmployee = state.editingId !== null
+        ? employees.find(function (employee) {
+            return employee.id === state.editingId;
+        })
+        : null;
     const payload = {
         ...values,
-        mobile: values.mobile.replace(/\D/g, '')
+        mobile: existingEmployee ? existingEmployee.mobile : '0000000000',
+        joiningDate: existingEmployee ? existingEmployee.joiningDate : buildJoiningDate(Date.now())
     };
 
     const submitButton = elements.employeeForm.querySelector('button[type="submit"]');

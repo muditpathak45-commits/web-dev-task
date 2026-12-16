@@ -82,7 +82,7 @@
                     </div>
 
                     <div class="col-lg-3 col-md-6">
-                        <label for="projectStatusFilter" class="form-label">Project Count</label>
+                        <label for="projectStatusFilter" class="form-label">Project</label>
                         <select id="projectStatusFilter" class="form-select">
                             <option value="All">All</option>
                             <option value="0">0</option>
@@ -116,7 +116,7 @@
                                 <th>Employee</th>
                                 <th>Email</th>
                                 <th>Department</th>
-                                <th>Project Count</th>
+                                <th>Project</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -171,11 +171,6 @@
                                 <small id="employeeEmailError" class="employee-field-error" aria-live="polite"></small>
                             </div>
                             <div class="col-md-6">
-                                <label for="employeeMobile" class="form-label">Mobile 
-                                <input type="tel" id="employeeMobile" name="mobile" class="form-control" placeholder="Enter 10-digit mobile number" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit mobile number." aria-describedby="employeeMobileError" required />
-                                <small id="employeeMobileError" class="employee-field-error" aria-live="polite"></small>
-                            </div>
-                            <div class="col-md-6">
                                 <label for="employeeDepartment" class="form-label">Department <span class="required">*</span></label>
                                 <select id="employeeDepartment" name="department" class="form-select" aria-describedby="employeeDepartmentError" required>
                                     <option value="">Select department</option>
@@ -186,11 +181,6 @@
                                     <option value="Operations">Operations</option>
                                 </select>
                                 <small id="employeeDepartmentError" class="employee-field-error" aria-live="polite"></small>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="employeeJoiningDate" class="form-label">Joining Date 
-                                <input type="date" id="employeeJoiningDate" name="joiningDate" class="form-control" aria-describedby="employeeJoiningDateError" required />
-                                <small id="employeeJoiningDateError" class="employee-field-error" aria-live="polite"></small>
                             </div>
                             <div class="col-md-6">
                                 <label for="employeeStatus" class="form-label">Status <span class="required">*</span></label>
