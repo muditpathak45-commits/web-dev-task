@@ -180,14 +180,27 @@ small {
   margin-top: 12px;
 }
 
-.registration-container a {
-  color: #163758;
-  text-decoration: none;
-  font-weight: 500;
+.registration-container .bottom-links {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
 }
 
-.registration-container a:hover {
-  color: #DC1D47;
+.registration-container .bottom-links span {
+  pointer-events: none;
+}
+
+.registration-container .bottom-links a {
+  display: inline-block;
+  width: fit-content;
+  color: #Dc1c47;
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.registration-container .bottom-links a:hover {
+  color: #Dc1c47;
   text-decoration: underline;
 }
 

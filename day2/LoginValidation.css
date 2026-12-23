@@ -241,16 +241,23 @@ input[type="password"]::-ms-clear {
 
 .bottom-links {
     display: flex;
-    text-align: right !important;
-    justify-content: Right;
+    justify-content: center;
+    gap: 5px;
     margin-top: 18px;
 }
 
+.bottom-links span {
+    pointer-events: none;
+}
+
 .bottom-links a {
-    color: #dc1d47;
+    display: inline-block;
+    width: fit-content;
+    color: #Dc1d47;
     text-decoration: none;
     font-size: clamp(12px, 1.1vw, 14px);
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .bottom-links a:hover {
