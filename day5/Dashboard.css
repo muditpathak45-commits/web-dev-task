@@ -316,14 +316,20 @@ h6 {
 .pagination-wrap {
     margin-top: 18px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
 }
 
 .pagination-info {
-    text-align: center;
+    text-align: left;
     font-size: 0.9rem;
     color: #4f5f74;
+}
+
+.pagination-wrap nav {
+    margin-left: auto;
 }
 
 .modal {
